@@ -3,6 +3,8 @@ layout: post
 title: IoT Journey With NodeMCU - Setup for development!
 ---
 
+[日本語](http://iandrosov.github.io/IoT-NodeMCU-Heroku-Part0-JP/)
+
 In [Part 1](http://iandrosov.github.io/IoT-NodeMCU-Heroku/) of this article we looked at preparation and IoT tool selection, getting all tools ready. In this post will set up our development environment and make NodeMCU alive with some code.
 
 I will use ready NodeMCU unit with mini USB connector to link this to my MacOS (BigSur). But before that we need to do some configuration that. Note that some instructions may vary based on your device specs.
@@ -38,21 +40,21 @@ For my MacOS this worked as expected and IDE is ready to connect.
 Note on some systems we may need need to add USB communictaion to IDE to flash code to NodeMCU. In my initial [IoT post] I have mentioned that this dev-kit was built based on CP2102 USB UART chip. We need to install signed drivers for MacOS.
 from [Silicon Labs CP210x USB to UART Bridge VCP Drivers](https://www.silabs.com/products/mcu/Pages/USBtoUARTBridgeVCPDrivers.aspx). You will need to restart MAC OSX for this to take effect after install.
 
-Connect NodeMCU unit with mini USB cable to MAC the LED will start blinking indicating normall power and working unit. In the IDE Tools -> Port menu select the Port for your device. In my case I made following selection depending on device:
+Connect NodeMCU unit with mini USB cable to MAC the LED will start blinking indicating normal power and working unit. In the IDE Tools -> Port menu select the Port for your device. In my case I made following selection depending on device:
 
 1. Port: /dev/cu.usbserial-00001
 
 ![IDE ESP8266]({{ site.baseurl }}/images/iot2021/usb-port.png)
 
-Select the Bord type `ESP8266 Board (2.7.4) -> NodeMCU 1.0 (ESP-12E Module)` this is type of device I have, your kit may have some variation of this.
+Select the Board type `ESP8266 Board (2.7.4) -> NodeMCU 1.0 (ESP-12E Module)` this is type of device I have, your kit may have some variation of this.
 
 ![IDE ESP8266]({{ site.baseurl }}/images/iot2021/board-selection.png)
 
-Note that Port will not show if device is not connected. Also if you do not see this or similar port selection this means that you do not have correct USB  drivers. I had to tinker with this a little by reinstalling USB driver and restarting MAC and reconnecting unit. At this point these selectinos should be all good. Try to change `delay(2000);` compile Blink sketch. 
+Note that Port will not show if device is not connected. Also if you do not see this or similar port selection this means that you do not have correct USB  drivers. I had to tinker with this a little by reinstalling USB driver and restarting MAC and reconnecting unit. At this point these selections should be all good. Try to change `delay(2000);` compile Blink sketch. 
 
 Now lets try loading this sketch on our device.
 
-After making a connection to my MCU USB that seem OK, attempted to load a sample sketch code to test my developer setup. This code below has nothing interesting other tan blinking LED but good enough for testing.
+After making a connection to my MCU USB that seem OK, attempted to load a sample sketch code to test my developer setup. This code below has nothing interesting other than blinking LED but good enough for testing.
 
 ```
 void setup() {
@@ -68,7 +70,8 @@ void loop() {
 }
 ```
 
-Code compiled ok but load I got this error, note this will occure on MacOS BigSur 11.2.3, if you run earlier MacOS or other Linux variants you may not see this error:
+Code compiled successfully but, during program load step shows this error. Note this can occure on MacOS BigSur 11.2.3. If you run earlier MacOS or other Linux variants you may not see this error:
+
 
 ```
 Arduino: 1.8.13 (Mac OS X), Board: "NodeMCU 1.0 (ESP-12E Module), 80 MHz, Flash, Legacy (new can return nullptr), All SSL ciphers (most compatible), 4MB (FS:2MB OTA:~1019KB), 2, v2 Lower Memory, Disabled, None, Only Sketch, 115200"
@@ -92,7 +95,8 @@ option enabled in File -> Preferences.
 ```
 NOTE: When doing debugging with Arduino it is helpful to set yor IDE to `Show verbose` mode.
 
-Google shows many such error examples and solution was relatively simple, update/fix one Python lib file `list_ports_osx.py` located on my MacOS BigSur in this directory path.
+Google shows many such error examples. The solution is relatively simple, need to update one Python lib file `list_ports_osx.py` located on MacOS BigSur in this directory path.
+
 
 ```
  ~/Library/Arduino15/packages/esp8266/hardware/esp8266/2.7.4/tools/pyserial/serial/tools/list_ports_osx.py
@@ -114,16 +118,17 @@ cf = ctypes.cdll.LoadLibrary('/System/Library/Frameworks/CoreFoundation.framewor
 ``` 
 
 Big THANK YOU!!! for this detail to `juanssl` in this [post](https://forum.arduino.cc/t/pyserial-and-esptools-directory-error/671804/4) for the tip that solved my upload error.
-Upload sketch code and now MCU unit LED start blinking indicates successfull test.
+Upload sketch code and NodeMCU unit LED start blinking indicating successfull test.
 
 ![IDE Load Blink]({{ site.baseurl }}/images/iot/p2/loadblink.png)
 
 After this code loaded, NodeMCU blue LED will start blinking with delay that we set in the code.
-While this is successful test we can agree blinking LED is not very exciting. 
+While this is successful test we can agree that blinking LED is not very exciting. 
 
 ![MCU Blink]({{ site.baseurl }}/images/iot/p2/mcublink.jpg)
 
-Lets try something more interesting like connect NodeMCU to WiFi and send remote commands to this device. Will make 2 endpoints to turn our LED On/Off on URL command. We can use one of examples provided with ESP8266 extensions, open `File > Eamples > ESP8266WebServer` select `HelloServer`. This is a simple HTTP sever example code to setup our commands. Here is a full source code:
+Now lets try something more interesting like connect NodeMCU to WiFi and send remote commands to this device. We will make 2 endpoints to turn our LED On/Off with URL commands. We can use one of examples provided with ESP8266 extensions: Open `File > Examples > ESP8266WebServer` select `HelloServer`. This is a simple HTTP sever example code to setup our commands. Here is a full source code:
+
 
 ```
 #include <ESP8266WiFi.h>
@@ -237,10 +242,18 @@ void ledOff() {
  
 ```
 
-Open serial monitor window `Tools > Serial Monitor` and upload this code to NodeMCU, you will see load progress. If you doing this first time after this load we need ot restart NodeMCU device by disconnect power/unplug MCU. After upload the server will start on device. The Monitor window will print a welcome message along with IP address that we can use to send command to our new IoT device.
+Open serial monitor window `Tools > Serial Monitor` and upload this code to NodeMCU, you will see load progress. If you are doing this for the first time after this first load we need to restart NodeMCU device. Disconnect power or unplug NodeMCU device. After upload the server will start on the device. The Monitor window will print a welcome message along with IP address that we can use to send command to our IoT device.
+
 
 ![IDE Serial monitor]({{ site.baseurl }}/images/iot/p2/mculog.png)
 
-Open browser and type URL `http://192.168.1.12/on` will turn LED light up with blue light. Similar URL `http://192.168.1.12/off` will switch LED off.
+Open web browser and type this URL: `http://192.168.1.12/on` This acting will turn on LED light with blue light. Similar URL `http://192.168.1.12/off` will switch LED off.
 
-Now lets summ our acomplishments, so far we set up our development system with Arduino IDE for NodeMCU, connected our IoT device and tested it, made connection to our WiFi network and started to control NodeMCU from our browser. Very good starting point for our next IoT development project. That will be a new Trailblazing!
+Now lets summ our acomplishments, so far we have completed:
+
+* Set up our development system with Arduino IDE for NodeMCU 
+* Connected our IoT device and tested it
+* Made connection to our WiFi network 
+* Started to control NodeMCU from browser
+
+Very good starting point for our next IoT development project. That will be a new Trailblazing!
