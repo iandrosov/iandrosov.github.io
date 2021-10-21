@@ -4,9 +4,10 @@ title: NodeMCUを使ったIoTの - 開発のためのセットアップ!
 ---
 [English](http://iandrosov.github.io/IoT-NodeMCU-Heroku-Part0/)
 
-この記事の[パート1](http://iandrosov.github.io/IoT-NodeMCU-Heroku/)では、準備とIoTツールの選択、すべてのツールの準備について見てきました。この記事では、開発環境をセットアップし、NodeMCUをいくつかのコードで生き返らせます。
+この記事の[パート1](http://iandrosov.github.io/IoT-NodeMCU-Heroku/)では、準備とIoTツールの選択、すべてのツールの準備について見てきました。IoTツールは、開発環境をセットアップし、NodeMCUをいくつかのコードで動作可能にします。
 
-今回は、ミニUSBコネクタ付きのNodeMCUユニットを使って、MacOS（BigSur）に接続します。しかし、その前にいくつかの設定を行う必要があります。なお、デバイスの仕様によって説明が異なる場合があります。
+
+ミニUSBコネクタ付きのNodeMCUユニットを使って、MacOS（BigSur）に接続することを説明します。しかし、その前にいくつかの設定を行う必要があります。なお、デバイスの仕様によって説明が異なる場合があります。
 
 1. Arduino IDEのインストールと設定
 2. Arduino ESP8266 extensionをIDEに追加する。
@@ -14,7 +15,7 @@ title: NodeMCUを使ったIoTの - 開発のためのセットアップ!
 4. IDEとの通信テスト
 5. テスト用のコードを読み込む
 
-Arduinoのインストール 1.8.13 (Mac OS X) IDEは[こちら]((https://www.arduino.cc/en/software))からダウンロードできるので、必要なバージョンをダウンロードしてインストールする。IDEを起動すると、一般的なLED BlinkコードのSketchプログラムがサンプルとしてロードされます。簡単なSketchでは、LEDをON/OFFにして、少し遅れて点滅させることができます。
+Arduinoのインストール 1.8.13 (Mac OS X) IDEは[こちら]((https://www.arduino.cc/en/software))からダウンロードできるので、必要なバージョンをダウンロードしてインストールします。IDEを起動すると、一般的なLED BlinkコードのSketchプログラムがサンプルとしてロードされます。簡単なSketchでは、LEDをON/OFFにして、少し遅れて点滅させることができます。
 
 
 ![Arduino IDE]({{ site.baseurl }}/images/iot/p2/ide.png)
