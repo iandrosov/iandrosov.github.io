@@ -3,13 +3,13 @@ layout: post
 title: Deploy Salesforce Communities via SFDX
 ---
 
-A long while ago I wrote a blog about [Deploying Salesforce Communities via ANT...](https://iandrosov.github.io/Community-ANT-Deployment/). Now is the time to demystify Community or rather Digital Experience Cloud deployment and SDLC. 
+A while ago I wrote a blog about [Deploying Salesforce Communities via ANT...](https://iandrosov.github.io/Community-ANT-Deployment/). Now is the time to demystify Community or rather Digital Experience Cloud deployment and SDLC. 
 
-While working with scratch orgs with sfdx, the CLI is very good at pulling or deploy/redeploy our changest to site or audiences changes to another scratch orgs. However, once we try to deploy our source to another type of an org, Developer or Sandbox, production we find there are metadata issues. This blog will explore how to resolve these for moving source from scratch orgs to developer sandboxes etc.
+While working with scratch orgs with sfdx, the CLI is very good at pulling or deploy/redeploy our changes to `site` or `audiences` changes to another scratch orgs. However, once we try to deploy our source to another type of an org, Developer, Sandbox or production we find there are metadata issues. This blog will explore how to resolve these for moving source from scratch orgs to developer sandboxes etc.
 
 ### Chicken or Egg?
 
-In sfdx project metadata files for Network, DotComSite and Site are kept in separate directories `networs` & `sites`. These two are dependency on each other as far as dx depoyments go. Trying to deploy one then the other we get errors that prevent our deployments to move forward. This especially problematice in CICD type setup.
+In sfdx project metadata files for Network, DotComSite and Site are kept in separate directories `networs` & `sites`. These two are dependency on each other as far as sfdx deployments go. Trying to deploy one then the other we get errors that prevent our deployments to move forward. This especially problematice in CICD type setup.
 
 ```
 In field: Name - no Network named My Portal found
@@ -36,7 +36,7 @@ Created  My Portal   Network     force-app/main/default/networks/My Portal.netwo
 ```
 
 ### Site owner and Site admin
-There is additional detaul to cleanup, with scratch orgs creating new site automatically assigns your default admin user as Site Admin and owner. When deploying to other types of org, NOT a new scratch org, there will be an error since there is no such user exists in target org. 
+There is additional detail to cleanup, with scratch orgs creating new site automatically assigns your default admin user as Site Admin and owner. When deploying to other types of org, NOT a new scratch org, there will be an error since there is no such user exists in target org. 
 
 Before run deployment need to delete these tags from `My_Portal.site-meta.xml`
 
@@ -88,5 +88,5 @@ force-app/main/default
 		My_Portal.site-meta.xml
 ```
 
-Once we deploy main site components, all otehr items can be pushed a separate items without any issues. In conclusion sfdx cli makes deployment of Experience sites simpler. 
+Once we deploy main site components, all other items can be pushed as separate items without any issues. In conclusion sfdx cli makes deployment of Experience sites simpler. 
 
