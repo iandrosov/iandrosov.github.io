@@ -9,7 +9,7 @@ name: Igor Androsov
 description: 7 years in Cloud
 
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
-avatar: https://raw.githubusercontent.com/iandrosov/jekyll-now/master/images/ai_photo_avatar.png
+avatar: https://raw.githubusercontent.com/iandrosov/jekyll-now/master/images/trailblazer-picture.png
 
 #
 # Flags below are optional
@@ -23,7 +23,7 @@ footer-links:
   flickr:
   github: iandrosov
   instagram:
-  linkedin:
+  linkedin: https://www.linkedin.com/in/iandrosov/
   pinterest:
   rss: # just type anything here for a working RSS icon
   twitter: iandrosov
