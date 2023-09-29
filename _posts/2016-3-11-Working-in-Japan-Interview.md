@@ -1,9 +1,11 @@
 ---
 layout: post
-title: Working in Japan - What It is Like to Work in Tokyo Office
+title: "Working in Japan - What It is Like to Work in Tokyo Office"
+date: 2016-03-11 23:45:13 -0400
+background: "/img/posts/work-japan/sakura.jpg"
 ---
 
-This blog is a recap of my days while working in Japan at Appirio Tokyo office. It is an intervew format with Nicole Klemp.
+This blog is a recap of my days while working in Japan at Appirio Tokyo office. It is an interview format with Nicole Klemp.
 
 It’s always interesting to hear about the experiences of individuals who have relocated to another country to work, and how work environments differ in various parts of the world. Tokyo, the world’s most populous metropolitan city, has been described as a place where traditional and modern cultures collide. I recently had the opportunity to interview an Appirio veteran who spent 3 years working in our Tokyo office, and he had some great insights to share.
 
@@ -19,7 +21,7 @@ Over the last 20+ years of my IT career I’ve worked in many places — includi
 
 IA: Tokyo is one of the world’s mega-cities where about 11 million people commute to and from work every day by train, subway, and other forms of transportation, yet the city size is relatively small. Every mile of Tokyo is so packed with shops and offices that it looks like chaos at first, but soon you realize it is amazingly efficient and organized. The great part is there is no need to drive; you can get almost anywhere in Japan with public transportation. The network of subways seems complicated at first, but is truly amazing. The city is very multicultural; millions of foreigners live there, so it’s never an issue to get around or find a place to hang out with like-minded groups.
 
-Despite its population, the city is likely the safest in the world for locals and foreigners alike. There are many interesting districts in Tokyo, but none are considered particularly dangerous. It also has the best variety of food you will ever experience! Expect your palate to change if you live there for some time. There are more izakayas (Japanese pubs) and other speciality eateries than you can count. Every region in Japan has a local food speciality and many can be found in Tokyo. Another unique thing I experienced were the earthquake tremors, which can be a little startling at first, but are no reason to panic. Periodic small building shakes are normal and usually end within minutes.
+Despite its population, the city is likely the safest in the world for locals and foreigners alike. There are many interesting districts in Tokyo, but none are considered particularly dangerous. It also has the best variety of food you will ever experience! Expect your palate to change if you live there for some time. There are more izakayas (Japanese pubs) and other specialty eateries than you can count. Every region in Japan has a local food specialty and many can be found in Tokyo. Another unique thing I experienced were the earthquake tremors, which can be a little startling at first, but are no reason to panic. Periodic small building shakes are normal and usually end within minutes.
 
 ### What are some major differences between working in Japan and the U.S.?
 

@@ -3,7 +3,7 @@ layout: post
 title: Lightning Strikes the Service Console
 ---
 
-I have been working in Lightning and building Components for a couple of years now. Lightning is a great platform to work with, finally, we can work in JS and build atomic units of work as components that can be assembled into complex apps. This was hard and clunky before with just JavaScript/CSS frameworks, require lots of work and skills that normally not available on projects. 
+I have been working in Lightning and building Components for a couple of years now. Lightning is a great platform to work with, finally, we can work in JS and build atomic units of work as components that can be assembled into complex apps. This was hard and clunky before with just JavaScript/CSS frameworks, require lots of work and skills that normally not available on projects.
 
 Any great framework has flaws and Lightning no different. This problem appeared as I was trying to open a component as subtab in a console app. Things work differently in the console as you may know from Service Cloud.
 
@@ -11,16 +11,17 @@ We build a nice set of UI components that display a complex table of data that n
 
 we wanted to have this UX as shown on the image below
 
-![NodeMCU]({{ site.baseurl }}/images/lex/example-lex.png)
+![NodeMCU]({{ site.baseurl }}/img/posts/lex/example-lex.png)
 
-We attempted to solve this by opening component as a subtab on a console as part of same Opportunity record and here is another problem - using app builder created a page very easy task, assuming it will be Lightning App Page we can open it as full screen but NOT. 
+We attempted to solve this by opening component as a subtab on a console as part of same Opportunity record and here is another problem - using app builder created a page very easy task, assuming it will be Lightning App Page we can open it as full screen but NOT.
 
-* App Builder page builds flexipage metada
-* Different from <aura:app>
-* Can open new page from a record but ID not passed
-* Result - compnent cannot initialize data
+- App Builder page builds flexipage metada
+- Different from <aura:app>
+- Can open new page from a record but ID not passed
+- Result - compnent cannot initialize data
 
 #### Some try-error fun
+
 I did several attempts to launch component from various places, button component, quick action, Aura app, nothing seem to get to desired UX result. While it is possible to pass parameters to aura:app it was not working in navigation inside a console. Finally reached out to support and after few weeks finally, have some great insights that helped to open a component as a subtab in Lightning Console.
 
 This is good resource working with console [Salesforce Console Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_console.meta/api_console/sforce_api_console_lightning_openSubtab.htm) has some examples for workspace tabs, subtabs and icons.
@@ -30,6 +31,7 @@ Next use of new lightning components is essential like the one below.
 ```
 lightning:isUrlAddressable
 ```
+
 Here is full list of [Lightning Interfaces](https://developer.salesforce.com/docs/component-library/bundle/lightning:isUrlAddressable/documentation) we can work with in Lightning Components.
 
 Using this interface and some navigation it is possible to build a simple component that will open another component as a subtab.
@@ -39,7 +41,7 @@ Using this interface and some navigation it is possible to build a simple compon
     <aura:attribute name="recordId" type="String" />
     <lightning:workspaceAPI aura:id="workspace" />
     <lightning:navigation aura:id="navService"/>
-    <lightning:button label="My Plan" onclick="{! c.openTabWithSubtab }" />	
+    <lightning:button label="My Plan" onclick="{! c.openTabWithSubtab }" />
 </aura:component>
 ```
 
@@ -50,9 +52,9 @@ This component will show a button that can be placed on a record page and will l
     openTabWithSubtab : function(component, event, helper) {
         var recTempId = component.get("v.recordId"); // Record ID for Oppty
         var workspaceAPI = component.find("workspace");
-        
+
         var navService = component.find("navService");
-        
+
         var pf = {
             type: 'standard__component',
             attributes: {
@@ -61,9 +63,9 @@ This component will show a button that can be placed on a record page and will l
             state: {
                 "recId": recTempId
             }
-        };     
-        
-        
+        };
+
+
         /** OPEN My PLan Lightning component in subtab **/
 		workspaceAPI.openTab({
             url: '/lightning/r/Opportunity/'+recTempId+'/view',
@@ -77,11 +79,12 @@ This component will show a button that can be placed on a record page and will l
         })
         .catch(function(error) {
             console.log(error);
-        });        
-        
+        });
+
     }
 })
 ```
+
 Notice we also used an explicit attribute to pass record ID `recordId` and defining a page parameter for our component enables to pass ID all the way to component APEX controller to initialize.
 
 ```
@@ -101,7 +104,7 @@ This sample code below helps to make a component for Quick Action. This componen
     <aura:attribute name="recordId" type="String" />
     <lightning:workspaceAPI aura:id="workspace" />
     <lightning:navigation aura:id="navService"/>
-    <aura:handler name="init" value="{!this}" action="{!c.openTabWithSubtab}" />	
+    <aura:handler name="init" value="{!this}" action="{!c.openTabWithSubtab}" />
 </aura:component>
 ```
 
@@ -112,9 +115,9 @@ Controller JS code
     openTabWithSubtab : function(component, event, helper) {
         var recTempId = component.get("v.recordId"); // Record ID for Oppty
         var workspaceAPI = component.find("workspace");
-        
+
         var navService = component.find("navService");
-        
+
         var pf = {
             type: 'standard__component',
             attributes: {
@@ -123,9 +126,9 @@ Controller JS code
             state: {
                 "recId": recTempId
             }
-        };     
-        
-        
+        };
+
+
         /** OPEN My PLan Lightning component in subtab **/
 		workspaceAPI.openTab({
             url: '/lightning/r/Opportunity/'+recTempId+'/view',
@@ -139,12 +142,9 @@ Controller JS code
         })
         .catch(function(error) {
             console.log(error);
-        }); 	
+        });
 	}
 })
 ```
 
 This is that APEX-Less console components that works in Lightning console, hopefully these samples will help you to build some owesome UX. Go Lightning....
-
-
-
