@@ -1,6 +1,9 @@
 ---
 layout: post
 title: Journey into IoT Cloud With NodeMCU & Heroku - Part 3 - Send data to Cloud!
+date: 2016-11-08 23:45:13 -0400
+img: "posts/iot/p3/apilog.png"
+tags: [Heroku, NodeMCU, IoT]
 ---
 
 In [Part 2](http://iandrosov.github.io/IoT-NodeMCU-Heroku-Part2/) of this IoT Journey we learned how to program and control NodeMCU as HTTP server with network commands. In this post Part 3 will demonstrate how to connect NodeMCU to Cloud platform and collect data from this module.
@@ -24,7 +27,7 @@ Will build our REST API wth [Node.js](https://nodejs.org/en/) and [Swagger](http
 ❯ sails
 ```
 
-After this install completes we will have basic hello-world REST API server. Change to new generated project folder `/hello-world` and start API server. To start server runtime we can use swagger `swagger project start` command or `node app`. You now have API runing with swagger at local URL.
+After this install completes we will have basic hello-world REST API server. Change to new generated project folder `/hello-world` and start API server. To start server runtime we can use swagger `swagger project start` command or `node app`. You now have API running with swagger at local URL.
 
 `http://localhost:10010/hello?name=Tim`
 
@@ -120,11 +123,11 @@ void loop() {
 
 Compile and load this code to NodeMCU, this client will start and connect to our API. Lets open Serial monitor to see log activity from our device.
 
-![Client log]({{ site.baseurl }}/img/posts/iot/p3/serialminitor.png)
+![Client log]({{ site.baseurl }}/assets/img/posts/iot/p3/serialminitor.png)
 
 At same time we can see the logs generated on our server API when REST endpoint is called.
 
-![API Log]({{ site.baseurl }}/img/posts/iot/p3/apilog.png)
+![API Log]({{ site.baseurl }}/assets/img/posts/iot/p3/apilog.png)
 
 This simple test demonstrates NodeMCU device sending data to our REST API and prepares for next step, getting real data from sensors.
 
@@ -137,7 +140,7 @@ We can deploy this Node.js app to Heroku and have this IoT example ready to coll
 
 Now the app is ready. This is only setting up app container on Heroku that will hold our resources and dyno for runtime. The Region identifies what data center our app will be hosted at. Heroku is running on top of [AWS](https://aws.amazon.com/) and has several regions available US, Europe and Japan.
 
-![Heroku app]({{ site.baseurl }}/img/posts/iot/p3/herokuapp.png)
+![Heroku app]({{ site.baseurl }}/assets/img/posts/iot/p3/herokuapp.png)
 
 To deploy our app we will use github repository for simple source control and easy Continuos Integration built into Heroku platform. We can also use Heroku [Toolbelt](https://toolbelt.heroku.com/) CLI or Dropbox to deploy this app. Lets create public github repository, I call it same name `iot-cloud` but it is not required, repository and app names can be arbitrary any name we choose.
 
@@ -149,7 +152,7 @@ repo wth Heroku apps.
 
 I also selected to start this github repository with Readme file and gitignore for Node, since that is the language we used to build our REST API on Swagger.
 
-![github repository]({{ site.baseurl }}/img/posts/iot/p3/iot-cloud-repo.png)
+![github repository]({{ site.baseurl }}/assets/img/posts/iot/p3/iot-cloud-repo.png)
 
 We can link this repository `master` branch with our `iot-cloud` app to enable automated builds when we push new code to `master`.
 
@@ -157,12 +160,12 @@ We can link this repository `master` branch with our `iot-cloud` app to enable a
 2.  Authorise Heroku to access your github repository
 3.  Select your github repository name `iandrosov/iot-cloud` and Connect
 
-![github repository]({{ site.baseurl }}/img/posts/iot/p3/hithub.png)
+![github repository]({{ site.baseurl }}/assets/img/posts/iot/p3/hithub.png)
 
 4.  Select `master` or another branch to use
 5.  Enable Automatic deployments
 
-![github repository]({{ site.baseurl }}/img/posts/iot/p3/autodeploy.png)
+![github repository]({{ site.baseurl }}/assets/img/posts/iot/p3/autodeploy.png)
 
 All set with github automated deployment. We need to make some code changes to our Swagger generated app to deploy on Heroku and to track source in our github repository. Simple way to do this we can clone our new repo locally, to do that run this command in your source directory of choice.
 
@@ -170,9 +173,9 @@ All set with github automated deployment. We need to make some code changes to o
 
 After clone we get ready empty repository linked to our remote repo that can track our app source code and deploy to Heroku. Copy all files and directories from our Swagger `/hello-world` directory to `/iot-cloud` directory that will look similar to this list of files.
 
-![github repository]({{ site.baseurl }}/img/posts/iot/p3/iot-cloud-dir.png)
+![github repository]({{ site.baseurl }}/assets/img/posts/iot/p3/iot-cloud-dir.png)
 
-To run our app in Heroku will need to add `Procfile` that porvides start command for our code to Heroku platform. Create a text file `Procfile` and add following line to the file and save.
+To run our app in Heroku will need to add `Procfile` that provides start command for our code to Heroku platform. Create a text file `Procfile` and add following line to the file and save.
 
 `web: node app.js`
 
@@ -211,5 +214,5 @@ All done we can see the logs resulting form NodeMCU requests calls in our Heroku
 6.  Deployed our REST API to Heroku platform
 7.  Created IoT data feed for Cloud API
 
-This is good learning progress but this Jorney to the IoT world is not over yet. Next we will explore how to collect data from sensors with NodeMCU and post that data to the cloud for storage and analytics. We have used REST services but in real applications potential load of large IoT network may require some type of Message Broker like MQTT for fast data processing.
+This is good learning progress but this Journey to the IoT world is not over yet. Next we will explore how to collect data from sensors with NodeMCU and post that data to the cloud for storage and analytics. We have used REST services but in real applications potential load of large IoT network may require some type of Message Broker like MQTT for fast data processing.
 All code in this post can be found on [github repository](https://github.com/iandrosov/iot-cloud).

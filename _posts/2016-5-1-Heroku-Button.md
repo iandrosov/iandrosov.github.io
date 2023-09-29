@@ -15,11 +15,11 @@ Here we will explore how to add heroku button on this blog as well as on the git
 
 After completing these steps we can test our new app with [Node.js](https://nodejs.org/en/) sever, to do that run server command `node server` then open your browser to URL `http://localhost:8080`, resulting page should look something like this
 
-![Example Design System]({{ site.baseurl }}/img/posts/herokubutton/heroku-button-example.png)
+![Example Design System]({{ site.baseurl }}/assets/img/posts/herokubutton/heroku-button-example.png)
 
 Now all prepwork is done we can add Heroku button to our github repository. You can see my sample repository [here](https://github.com/iandrosov/demo_slds_heroku). The Heroku button will show on github README page. Open README.md file in your markdown editor. I am using [MacDown](http://macdown.uranusjr.com/) on a MAC, handy open source markdown editor. The current README file installation instructions is bare for node manual installation.
 
-![Example README]({{ site.baseurl }}/img/posts/herokubutton/markdown-readme.png)
+![Example README]({{ site.baseurl }}/assets/img/posts/herokubutton/markdown-readme.png)
 
 We will add a quick button to deploy this app to our Heroku organization. The markdown code for the button is simple, it includes the link to standard Heroku Button image that can be SVG or PNG format and link to your repository on github. We will use svg image this time. And we are also using `template` to direct our button to our repository. This repository is public but if you need private repository Heroku buttons support both public and private. Lets add the markdown to our READM file
 
@@ -64,7 +64,7 @@ git push
 
 Open your github repository and you will see your new shiny Heroku button
 
-![github HEROKU Button]({{ site.baseurl }}/img/posts/herokubutton/page-readme.png)
+![github HEROKU Button]({{ site.baseurl }}/assets/img/posts/herokubutton/page-readme.png)
 
 This button is ready to deploy our app - simple!
 This is how we can add Heroku buttons to github, blog-post or web page, for easy quick deployment to any Heroku organization. You can find more details and option parameters for Heroku buttons on [Heroku Dev Center](https://devcenter.heroku.com/articles/heroku-button), enjoy yor new button.

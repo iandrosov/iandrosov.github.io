@@ -3,7 +3,7 @@ layout: post
 title: Salesforce Lightning Components - App Container
 subtitle: "Working with Salesforce we often see a need to integrate external apps into Salesforce 1 mobile app or regular Admin console."
 date: 2016-02-20 23:45:13 -0400
-background: "/img/posts/01.jpg"
+img: "posts/lex-container/step1.png"
 ---
 
 Working with Salesforce we often see a need to integrate external apps into Salesforce 1 mobile app or regular Admin console. In this article I will explore how to include a web app via Lightning Components.
@@ -39,38 +39,38 @@ Our copmponent will run inside iframe and we want our web app to take a full scr
 }
 ```
 
-Now we can save our component making sure there are no sytnax errors. We can see that new component `MyCustomContent` now available in App Builder.
+Now we can save our component making sure there are no syntax errors. We can see that new component `MyCustomContent` now available in App Builder.
 
-![App Builder]({{ site.baseurl }}/img/posts/lex-container/abuilder.png)
+![App Builder]({{ site.baseurl }}/assets/img/posts/lex-container/abuilder.png)
 
 Next step to create a Lightning app with the AppBuilder and set web app URL to Heroku. The Lightning app will show as a tab for Salesforce and S1 users. Navigate to App Builder select New app and follow several steps to complete new app creation.
 
 Step 1
 
-![Step 1]({{ site.baseurl }}/img/posts/lex-container/step1.png)
+![Step 1]({{ site.baseurl }}/assets/img/posts/lex-container/step1.png)
 
-Step 2 - Select template layout 1 column forexample
+Step 2 - Select template layout 1 column for example
 
-![Step 2]({{ site.baseurl }}/img/posts/lex-container/step2.png)
+![Step 2]({{ site.baseurl }}/assets/img/posts/lex-container/step2.png)
 
 Step 3 - Name your app, in this case `MyHerokuContent`
 
-![Step 3]({{ site.baseurl }}/img/posts/lex-container/step3.png)
+![Step 3]({{ site.baseurl }}/assets/img/posts/lex-container/step3.png)
 
 Now with app created we can see our new component `MyCustomContent` available in App Builder. Will select this component and place it on the app page. This will be only one component for now. Lets set the URL to our web app as follows: `https://lex-demo.herokuapp.com/` and save this new app. Note when we save the Lightning app it will prompt to activate the app we can igonre thi step for now. App activation make it available to view.
 
-![App Container]({{ site.baseurl }}/img/posts/lex-container/acontainer.png)
+![App Container]({{ site.baseurl }}/assets/img/posts/lex-container/acontainer.png)
 
 Lets activate our app, will see that App BUilder is setting a S1 tab for us we can select na icon or change tab name. Activate the app
 
-![Activate App]({{ site.baseurl }}/img/posts/lex-container/activate-app.png)
+![Activate App]({{ site.baseurl }}/assets/img/posts/lex-container/activate-app.png)
 
 Now we can try out our new app in Mobile S1 app or simulate S1 in browser by appending `one/one.app` to Salesforce URL. Note that since Spring 16 this URL will direct you to new Lightning Experience UI to see it as S1 you need to emulate mobile device in your browser. For Chrome you can use [Device MOde Mobile Emulation](https://developer.chrome.com/devtools/docs/device-mode), whichever method you choose you should see your S1 app look like the image below.
 
-![S1 Menu]({{ site.baseurl }}/img/posts/lex-container/s1-menu.png)
+![S1 Menu]({{ site.baseurl }}/assets/img/posts/lex-container/s1-menu.png)
 
-Select a tab from the menu MyHerokuContent and you will see the external Heroku web-app open inside Saleforce 1.
+Select a tab from the menu MyHerokuContent and you will see the external Heroku web-app open inside Salesforce 1.
 
-![S1 Web App]({{ site.baseurl }}/img/posts/lex-container/s1-app.png)
+![S1 Web App]({{ site.baseurl }}/assets/img/posts/lex-container/s1-app.png)
 
-This is how we can include any web application content inside Salesforce 1 Platform available to our users on any device. That is another intersting feature of Lightnig components that we can explore further with adding some data integration.
+This is how we can include any web application content inside Salesforce 1 Platform available to our users on any device. That is another interesting feature of Lightning components that we can explore further with adding some data integration.

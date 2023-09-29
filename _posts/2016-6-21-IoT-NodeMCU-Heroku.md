@@ -1,6 +1,9 @@
 ---
 layout: post
 title: Journey into IoT Cloud With NodeMCU & Heroku - Part 1 Choose your tools wisely!
+date: 2016-06-21 23:45:13 -0400
+img: "posts/iot/nodemcu.png"
+tags: [Heroku, NodeMCU, IoT]
 ---
 
 I have been tinkering with electronics for a while and with all the noise around IoT, Cloud & Salesforce it was time to try connecting my own Internet Thingy to Cloud. Since this is a topic rich in details I decided to make this blog in parts. This is Part 1, selecting tools, kits and parts. First step is selection of IoT tools and kits to start with. There are many kits available but I set some common sense parameters of what to build and what it may look like:

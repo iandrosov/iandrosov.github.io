@@ -10,8 +10,8 @@ I decided to write a simple implementation of Eval function.
 
 This type of expression evaluation become needed when using metadata driven APEX code. In such a code there is a needs to handle type fields that are presented as strings and evaluate their values given a text like this '10 - 5' such expression obviously equal 5, but how to evaluated this text in APEX and get Decimal Number type result in a variable APEX runtime can use? This is where evaluation method similar to JavaScript Eval() comes in.
 	
-There are some examples that solve this problem by using REST calls and Tooling API making a call from APEX to JScript, that is clever and also complex. It would be simpler to have APEX native eval method. Now rememebred the good old reverse polish notation calculator, quick web search found one basic example of eval APEX method using RPN in this post [Salesforce Stack Exchange](http://salesforce.stackexchange.com/questions/20796/evaluate-expressions-conditions-in-apex-code-which-are-stored-in-string-text).
-Decided to extended this to more complete implemetation.
+There are some examples that solve this problem by using REST calls and Tooling API making a call from APEX to JScript, that is clever and also complex. It would be simpler to have APEX native eval method. Now remembered the good old reverse polish notation calculator, quick web search found one basic example of eval APEX method using RPN in this post [Salesforce Stack Exchange](http://salesforce.stackexchange.com/questions/20796/evaluate-expressions-conditions-in-apex-code-which-are-stored-in-string-text).
+Decided to extended this to more complete implementation.
 The APEX class demonstrates Text string evaluation method (shown below).
 
 
@@ -163,4 +163,4 @@ System.assertEquals(0.0,   EXP_Eval.textEval(new List<Object> {'Tee','Foset','==
 		
 ```
 
-Now we have APEX expression evaluation calss native to Apex. It covers some basic evaluations thta I needed but it is not complete expression Eval(). This calss can be easily extended to add other operators. Complete code implementation for this post can be found in github repository [apex-eval](https://github.com/iandrosov/apex-eval).
+Now we have APEX expression evaluation class native to Apex. It covers some basic evaluations that I needed but it is not complete expression Eval(). This class can be easily extended to add other operators. Complete code implementation for this post can be found in github repository [apex-eval](https://github.com/iandrosov/apex-eval).

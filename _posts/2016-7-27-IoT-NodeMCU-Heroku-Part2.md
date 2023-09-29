@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Journey into IoT Cloud With NodeMCU & Heroku - Part 2 - Setup for development!
+img: "posts/iot/p2/ESP8266.png"
 ---
 
 In [Part 1](http://iandrosov.github.io/IoT-NodeMCU-Heroku/) of this article we looked at preparation and IoT tool selection, getting all tools ready. In this post will set up our development environment and make NodeMCU alive with some code.

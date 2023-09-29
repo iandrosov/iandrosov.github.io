@@ -2,7 +2,8 @@
 layout: post
 title: "Working in Japan - What It is Like to Work in Tokyo Office"
 date: 2016-03-11 23:45:13 -0400
-background: "/img/posts/work-japan/sakura.jpg"
+img: "posts/work-japan/sakura.jpg"
+tags: [Work, Life, Japan]
 ---
 
 This blog is a recap of my days while working in Japan at Appirio Tokyo office. It is an interview format with Nicole Klemp.
