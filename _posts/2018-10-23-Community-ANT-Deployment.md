@@ -108,9 +108,9 @@ CustomSite is XML file that describes Force.com Site associated with each Commun
 
 Now that we have our metadata files we can use ant to deploy Community to our target org. Once we run ant command 'ant deployQA' as an example and if it is a success we can see all our community elements in target org. Site, Community are in new org, we can also see Admin side has our configs. All seem to be good. Now let's try Community Builder pages and our components. Open Builder... oh oh we get some JavaScript error.
 
-![Community Builder error]({{ site.baseurl }}/img/posts/communitydeploy/cberror.png)
+![Community Builder error]({{ site.baseurl }}/assets/img/posts/communitydeploy/cberror.png)
 
-Support's answer to this is to refresh the Community template. This issue is possibly caused by a "caching" (in Salesforce) issue after deployment, (possibly that Site.com BLOB I mentioned earlier). To resolve this issue, we will need to switch the Community Template to Salesforce Tabs + Visualforce then switch it back to Napili Template. Using the following steps below:
+Support's answer to this is to refresh the Community template. This issue is possibly caused by a "caching" (in Salesforce) issue after deployment, (possibly that Site.com BLOB I mentioned earlier). To resolve this issue, we will need to switch the Community Template to Salesforce Tabs + VisualForce then switch it back to Napili Template. Using the following steps below:
 
 1. Go to Setup > Customize > Communities > All Communities.
 2. Click Manage.

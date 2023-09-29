@@ -1,6 +1,12 @@
 ---
 layout: post
 title: Lightning Strikes the Service Console
+date: 2018-08-15 23:45:13 -0400
+description: LWC # Add post description (optional)
+fig-caption: # Add figcaption (optional)
+tags: [Lightning, Aura]
+img: "posts/lex/example-lex.png" # Add image post (optional)
+
 ---
 
 I have been working in Lightning and building Components for a couple of years now. Lightning is a great platform to work with, finally, we can work in JS and build atomic units of work as components that can be assembled into complex apps. This was hard and clunky before with just JavaScript/CSS frameworks, require lots of work and skills that normally not available on projects.
@@ -11,14 +17,14 @@ We build a nice set of UI components that display a complex table of data that n
 
 we wanted to have this UX as shown on the image below
 
-![NodeMCU]({{ site.baseurl }}/img/posts/lex/example-lex.png)
+![LEX]({{ site.baseurl }}/assets/img/posts/lex/example-lex.png)
 
 We attempted to solve this by opening component as a subtab on a console as part of same Opportunity record and here is another problem - using app builder created a page very easy task, assuming it will be Lightning App Page we can open it as full screen but NOT.
 
-- App Builder page builds flexipage metada
+- App Builder page builds flexipage metadata
 - Different from <aura:app>
 - Can open new page from a record but ID not passed
-- Result - compnent cannot initialize data
+- Result - component cannot initialize data
 
 #### Some try-error fun
 
@@ -147,4 +153,4 @@ Controller JS code
 })
 ```
 
-This is that APEX-Less console components that works in Lightning console, hopefully these samples will help you to build some owesome UX. Go Lightning....
+This is that APEX-Less console components that works in Lightning console, hopefully these samples will help you to build some awesome UX. Go Lightning....

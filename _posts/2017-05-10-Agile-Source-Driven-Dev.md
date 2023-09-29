@@ -5,9 +5,9 @@ title: Empower Salesforce Team to run Agile with Continuous Delivery
 
 Continuous Delivery and CI with Salesforce is one problem I have thought about for some time. Source driven development with source control is central to CI/CD process. Salesforce for a long time had been doing ORG centric development, based on Production org. On Many Salesforce projects I was able to use source control but it was sort of a crutch used to back up source rather than doing CI. Recently new DX tools been getting more attention as a solution to change a flow to Source and repository based development however, for now real production deployments are still done with ANT or Change Sets.
 
-In our team we have various skill sets but not everyone has command line skills. Typical developers are good with CLI tools for git, heroku or sfdx CLIs. But how about Admins or Declaratove Developer who making customizations to models or process?
+In our team we have various skill sets but not everyone has command line skills. Typical developers are good with CLI tools for git, heroku or sfdx CLIs. But how about Admins or Declarative Developer who making customizations to models or process?
 
-To include everyone to run development through source control (GitHub) I had to create a deployment tool simple enough for anyone to use that did not require lots of diverse skills on git CLI or ant scrcipts or shell scripts.
+To include everyone to run development through source control (GitHub) I had to create a deployment tool simple enough for anyone to use that did not require lots of diverse skills on git CLI or ant scripts or shell scripts.
 
 Started this project a while back on GitHub [sf-deploy-tool](https://github.com/iandrosov/sf-agile-deploy) project. Here is my solution
 
@@ -40,7 +40,7 @@ Deployment Tool - Salesforce Agile Accelerator
 
 0. Cloning from https://github.com/MyOrg/project-salesforce-dev.git to deploystore/W-001111/project-salesforce-dev
 
-1. Clonned repository: deploystore/W-001111/project-salesforce-dev/.git $git clone https://github.com/MyOrg/project-salesforce-dev.git
+1. Cloned repository: deploystore/W-001111/project-salesforce-dev/.git $git clone https://github.com/MyOrg/project-salesforce-dev.git
 
 2. Switch to empty branch to start: $git checkout empty
 
@@ -63,7 +63,7 @@ Total time: 13 seconds
 
 6. Commit story files to local repo with comments: $git commit -m "W-001111 Make it better"
 
-7. Push all comimted story files to remote: $git push origin W-001111
+7. Push all committed story files to remote: $git push origin W-001111
 
 8. Run ant to deploy story W-001111 to target TESTQA org: $ant deployChangeSet
 

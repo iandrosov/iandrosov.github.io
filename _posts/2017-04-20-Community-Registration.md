@@ -46,6 +46,6 @@ https://<community instance URL>/services/oauth2/authorize?response_type=code&cl
 
 That is all we need to do to get our redirect to work. There is however another interesting detail I needed to resolve is how to get a consumer key from the connected app definition? That I was not yet able to get from metadata, there is no API to read this from APEX. I created an Idea for this.
 
-IN the interest of time I solved this by storing consumer key in Custom Settings for each environment DEV, QA, PROD, etc, that way it is more flexible.
+In the interest of time I solved this by storing consumer key in Custom Settings for each environment DEV, QA, PROD, etc, that way it is more flexible.
 
  
