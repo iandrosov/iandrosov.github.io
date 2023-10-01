@@ -12,6 +12,10 @@ Anyone who has been around the Salesforce ecosystem for some time I am sure you 
 
 In February 2022 I was fortunate to get an opportunity to be selected for Impact Labs Fellowship. This is my reflection on my journey with [Impact Labs - Climate Justice](https://www.salesforce.com/blog/impact-labs-grant-content-kit/), using my Salesforce Developer skills for good causes.
 
+The term Climate Justice is known not only in USA but、around the globe and you may have seen such Climate Justice posters on the streets in Japan.
+
+![Climate Justice]({{ site.baseurl }}/assets/img/posts/impact-labs/climate-justice.png)
+
 ## Organization Description
 Salesforce.org Impact Labs - Climate Justice 
 Climate change is one of the most pressing issues of our time. The urgency around our climate is high, and the rallying cry is clear: We have to act. Now.
@@ -48,6 +52,14 @@ The Grants Content Kit project is available as Open Source on GitHub to try it o
   
 ![Project data model]({{ site.baseurl }}/assets/img/posts/impact-labs/Grants_App_Data_Model.png)
 
+## Milestones and Future
+
+* Community Sprints (Nov 2022, March ‘23, Oct ‘23, Nov 23)
+* Salesforce Commons Open Source project launched on GitHub - August 2022
+* OpenAI GPT-3 prompt POC (May 2023)
+* Generative AI Demo (May 2023)
+* AppExchange package in-progress 2023
+* Adoption of Einstein GPT APIs
 
 ## Conclusion
 The Grant Content Kit app was released officially in August 2022 and continues to evolve as part of Open Source [Community Sprints](https://sfdo-community-sprints.github.io/docs/sprints/). However, the Impact Labs story does not end there, starting from October 2023 the new chapter opens with the introduction of [Salesforce Accelerator AI for Impact](https://www.salesforce.com/news/stories/ai-grants-for-nonprofits-2023/) 
