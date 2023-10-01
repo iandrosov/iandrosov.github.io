@@ -44,7 +44,7 @@ Salesforce.org Impact Labsのグラントコンテンツキットは、気候コ
 
 ![Project UX/UI design]({{ site.baseurl }}/assets/img/posts/impact-labs/GrantGuides_Storyboard_Flow.png)
 
-The Grants Content Kit project is available as Open Source on GitHub to try it out or contribute to improving source code or documentation.
+Grants Content Kitプロジェクトは、GitHubでオープンソースとして公開されており、試用したり、ソースコードやドキュメントの改善に貢献することができる。
 
 * [Impact Labs - Climate Justice](https://www.salesforce.com/blog/impact-labs-grant-content-kit/)
 * [Grants Content Kit project](https://github.com/Salesforce-org-Impact-Labs/GrantGuides)
@@ -54,4 +54,4 @@ The Grants Content Kit project is available as Open Source on GitHub to try it o
 
 
 ## Conclusion
-The Grant Content Kit app was released officially in August 2022 and continues to evolve as part of Open Source [Community Sprints](https://sfdo-community-sprints.github.io/docs/sprints/). However, the Impact Labs story does not end there, starting from October 2023 the new chapter opens with the introduction of [Salesforce Accelerator AI for Impact](https://www.salesforce.com/news/stories/ai-grants-for-nonprofits-2023/) 
+グラントコンテンツキットアプリは2022年8月に正式にリリースされ、オープンソース[Community Sprints](https://sfdo-community-sprints.github.io/docs/sprints/)の一環として進化を続けている。2023年10月からは、[Salesforce Accelerator AI for Impact]((https://www.salesforce.com/news/stories/ai-grants-for-nonprofits-2023/)) が導入され、新たな章が幕を開ける。
