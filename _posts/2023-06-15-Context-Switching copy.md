@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Rapid Fire Context Switching
-date: 2023-08-30 23:45:13 -0400
+date: 2023-06-15 23:45:13 -0400
 img: "posts/context-switch/context-switch1.png"
 description: Context switching often is not effective # Add post description (optional)
 fig-caption: # Add figcaption (optional)
