@@ -91,11 +91,11 @@ Note from September 2023 RTF support has been extended to number of other servic
 ### MuleSoft
 MuleSoft is likely well known as Integration platform because of its large library of connectors. [Connector](https://docs.mulesoft.com/connectors/) is what enables Mule app quickly link systems and implement complex integration patterns. At its core connector is prepackaged 3rd party system connectivity with set of available operations that we can do from Mule app to effect external system. Typically this is done via API provided by the external system, that connector simply provides interface on top of API.
 
-MuleSoft connectors typically published on public Exchange for reuse. Connectors vary in capability and support are divided into categories:
+[MuleSoft connectors](https://docs.mulesoft.com/connectors/introduction/introduction-to-anypoint-connectors) typically published on public Exchange for reuse. Connectors vary in capability and support are divided into categories:
 
 * Premium - developed and supported by MuleSoft team
 * Select - some are built by MuleSoft and other partners
-* Public - primarily built by partners or Open Source community
+* MuleSoft Certified - primarily built by partners or Open Source community
 
 For systems that do not have a connector yet, a custom connector can be built using [Mule SDK](https://docs.mulesoft.com/mule-sdk/latest/).
 
