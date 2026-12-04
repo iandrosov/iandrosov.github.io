@@ -11,7 +11,7 @@ tags: [NodeMCU, IoT, Heroku]
 
 In [Part 1](http://iandrosov.github.io/IoT-NodeMCU-Heroku/) of this article we looked at preparation and IoT tool selection, getting all tools ready. In this post will set up our development environment and make NodeMCU alive with some code.
 
-I will use ready NodeMCU unit with mini USB connector to link this to my MacOS (BigSur). But before that we need to do some configuration that. Note that some instructions may vary based on your device specs.
+I will use ready NodeMCU unit with mini USB connector to link this to my macOS (Big Sur). But before that we need to do some configuration. Note that some instructions may vary based on your device specs.
 
 1. Install and configure Arduino IDE
 2. Add Arduino ESP8266 extension to IDE
@@ -19,7 +19,7 @@ I will use ready NodeMCU unit with mini USB connector to link this to my MacOS (
 4. Test the unit communication with IDE
 5. Load some code to test
 
-Install Arduino: 1.8.13 (Mac OS X) IDE download can be found [here](https://www.arduino.cc/en/software), download and install the version you need, I use MacOS BigSur version 11.2.3.
+Install Arduino: 1.8.13 (Mac OS X) IDE download can be found [here](https://www.arduino.cc/en/software), download and install the version you need, I use macOS Big Sur version 11.2.3.
 Once you launch the IDE it will typically launch with sample loaded Sketch program for popular LED Blink code. A simple Sketch makes LED on/off blinking with some delay.
 
 ![Arduino IDE]({{ site.baseurl }}/assets/img/posts/iot/p2/ide.png)
@@ -39,9 +39,9 @@ After installation is complete, we have a version 2.7.4
 ![IDE ESP8266]({{ site.baseurl }}/assets/img/posts/iot2021/BoardManager-Installed-ESP8266.png)
 
 At this point we can start loading our code into NodeMCU device.
-For my MacOS this worked as expected and IDE is ready to connect.
+For my macOS this worked as expected and IDE is ready to connect.
 
-Note on some systems we may need need to add USB communication to IDE to flash code to NodeMCU. In my initial [IoT post] I have mentioned that this dev-kit was built based on CP2102 USB UART chip. We need to install signed drivers for MacOS.
+Note on some systems we may need to add USB communication to IDE to flash code to NodeMCU. In my initial [IoT post] I have mentioned that this dev-kit was built based on CP2102 USB UART chip. We need to install signed drivers for macOS.
 from [Silicon Labs CP210x USB to UART Bridge VCP Drivers](https://www.silabs.com/products/mcu/Pages/USBtoUARTBridgeVCPDrivers.aspx). You will need to restart MAC OSX for this to take effect after install.
 
 Connect NodeMCU unit with mini USB cable to MAC the LED will start blinking indicating normal power and working unit. In the IDE Tools -> Port menu select the Port for your device. In my case I made following selection depending on device:
@@ -56,7 +56,7 @@ Select the Board type `ESP8266 Board (2.7.4) -> NodeMCU 1.0 (ESP-12E Module)` th
 
 Note that Port will not show if device is not connected. Also if you do not see this or similar port selection this means that you do not have correct USB drivers. I had to tinker with this a little by reinstalling USB driver and restarting MAC and reconnecting unit. At this point these selections should be all good. Try to change `delay(2000);` compile Blink sketch.
 
-Now lets try loading this sketch on our device.
+Now let's try loading this sketch on our device.
 
 After making a connection to my MCU USB that seem OK, attempted to load a sample sketch code to test my developer setup. This code below has nothing interesting other than blinking LED but good enough for testing.
 
@@ -74,7 +74,7 @@ void loop() {
 }
 ```
 
-Code compiled successfully but, during program load step shows this error. Note this can occur on MacOS BigSur 11.2.3. If you run earlier MacOS or other Linux variants you may not see this error:
+Code compiled successfully but, during program load step shows this error. Note this can occur on macOS Big Sur 11.2.3. If you run earlier macOS or other Linux variants you may not see this error:
 
 ```
 Arduino: 1.8.13 (Mac OS X), Board: "NodeMCU 1.0 (ESP-12E Module), 80 MHz, Flash, Legacy (new can return nullptr), All SSL ciphers (most compatible), 4MB (FS:2MB OTA:~1019KB), 2, v2 Lower Memory, Disabled, None, Only Sketch, 115200"
@@ -97,9 +97,9 @@ option enabled in File -> Preferences.
 
 ```
 
-NOTE: When doing debugging with Arduino it is helpful to set yor IDE to `Show verbose` mode.
+NOTE: When doing debugging with Arduino it is helpful to set your IDE to `Show verbose` mode.
 
-Google shows many such error examples. The solution is relatively simple, need to update one Python lib file `list_ports_osx.py` located on MacOS BigSur in this directory path.
+Google shows many such error examples. The solution is relatively simple, need to update one Python lib file `list_ports_osx.py` located on macOS Big Sur in this directory path.
 
 ```
  ~/Library/Arduino15/packages/esp8266/hardware/esp8266/2.7.4/tools/pyserial/serial/tools/list_ports_osx.py
@@ -112,7 +112,7 @@ cd ~/Library/Arduino15/packages/esp8266/hardware/esp8266/2.7.4/tools/pyserial/se
 open -a "Sublime Text" list_ports_osx.py
 ```
 
-2. Edit the code as follows, comment lines 29 and 30 and save. Add 2 code lines a shown bellow
+2. Edit the code as follows, comment lines 29 and 30 and save. Add 2 code lines as shown below
 
 ```
 #iokit = ctypes.cdll.LoadLibrary(ctypes.util.find_library('IOKit'))
@@ -122,7 +122,7 @@ cf = ctypes.cdll.LoadLibrary('/System/Library/Frameworks/CoreFoundation.framewor
 ```
 
 Big THANK YOU!!! for this detail to `juanssl` in this [post](https://forum.arduino.cc/t/pyserial-and-esptools-directory-error/671804/4) for the tip that solved my upload error.
-Upload sketch code and NodeMCU unit LED start blinking indicating successfull test.
+Upload sketch code and NodeMCU unit LED start blinking indicating successful test.
 
 ![IDE Load Blink]({{ site.baseurl }}/assets/img/posts/iot/p2/loadblink.png)
 
@@ -131,7 +131,7 @@ While this is successful test we can agree that blinking LED is not very excitin
 
 ![MCU Blink]({{ site.baseurl }}/assets/img/posts/iot/p2/mcublink.jpg)
 
-Now lets try something more interesting like connect NodeMCU to WiFi and send remote commands to this device. We will make 2 endpoints to turn our LED On/Off with URL commands. We can use one of examples provided with ESP8266 extensions: Open `File > Examples > ESP8266WebServer` select `HelloServer`. This is a simple HTTP sever example code to setup our commands. Here is a full source code:
+Now let's try something more interesting like connect NodeMCU to WiFi and send remote commands to this device. We will make 2 endpoints to turn our LED On/Off with URL commands. We can use one of examples provided with ESP8266 extensions: Open `File > Examples > ESP8266WebServer` select `HelloServer`. This is a simple HTTP server example code to setup our commands. Here is a full source code:
 
 ```
 #include <ESP8266WiFi.h>
@@ -226,7 +226,7 @@ Note that on-board LED is controlled with simple commands
 ```
 const int led = 2; // LED ID may be different depends on wiring
 digitalWrite(led, LOW); // LED OFF
-digitalWrite(led, HIGH); // LEAD ON
+digitalWrite(led, HIGH); // LED ON
 ```
 
 We have added 2 small methods mapped to URL path `/on & /off` to control LED switching.
@@ -251,9 +251,9 @@ Open serial monitor window `Tools > Serial Monitor` and upload this code to Node
 
 ![IDE Serial monitor]({{ site.baseurl }}/assets/img/posts/iot/p2/mculog.png)
 
-Open web browser and type this URL: `http://192.168.1.12/on` This acting will turn on LED light with blue light. Similar URL `http://192.168.1.12/off` will switch LED off.
+Open web browser and type this URL: `http://192.168.1.12/on` This action will turn on LED light with blue light. Similar URL `http://192.168.1.12/off` will switch LED off.
 
-Now lets sum our accomplishments, so far we have completed:
+Now let's sum our accomplishments, so far we have completed:
 
 - Set up our development system with Arduino IDE for NodeMCU
 - Connected our IoT device and tested it

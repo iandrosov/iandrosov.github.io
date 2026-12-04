@@ -50,7 +50,7 @@ if (acctIdList != null && acctIdList.size()>0){
 
 ```
 
-これは、新しい Queueable Class 　(キューアブルクラス）のメソッドをカバーするためのユニットテストです。
+これは、新しい Queueable Class（キューアブルクラス）のメソッドをカバーするためのユニットテストです。
 
 ```
 @isTest

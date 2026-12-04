@@ -37,12 +37,12 @@ Now add iOS platform library to your project
 
 `$ cordova build ios`
 
-Add cordova iOS .h and .a files to te XCode project, create a directory Cordova and copy new generated include folder with all contents.
+Add cordova iOS .h and .a files to the Xcode project, create a directory Cordova and copy new generated include folder with all contents.
 
-If we examine our directory platforms/ios we should see HaloScanner.xcodepoj file this is new XCOde project created for Hybrid application.
+If we examine our directory platforms/ios we should see HaloScanner.xcodeproj file, this is a new Xcode project created for Hybrid application.
 Open the project with XCode and you can start working with it.
 
-Lets add the new files to the project from XCode tool right-click on the project and choose Add Files to HaloScanner select Cordova Folder and add to the project
+Let's add the new files to the project from XCode tool right-click on the project and choose Add Files to HaloScanner select Cordova Folder and add to the project
 
 ![Project]({{ site.baseurl }}/assets/img/posts/hybrid/hybrid-project-files.png)
 
@@ -63,7 +63,7 @@ Now the project is running lets start working with our scanner device plugin.
   a. Create InfineaSDK Group in project
   b. Copy `DTDevice.h` and `libdtdev.a` files into new SDK group
 
-If you find that project has errors then it is effect of a bug. XCode 5 has a bug for adding new files to project described here how to fix that: https://devforums.apple.com/message/898557#898557 remove extra garbage / \ that xcode places in Library search paths.
+If you find that project has errors then it is the effect of a bug. XCode 5 has a bug for adding new files to project described here how to fix that: https://devforums.apple.com/message/898557#898557 remove extra garbage / \ that xcode places in Library search paths.
 
 - Add Supported External Accessory Products items to project plist property file
   Add 4 items
@@ -77,7 +77,7 @@ com.datecs.pinpad
 
 ![Hybrid App]({{ site.baseurl }}/assets/img/posts/hybrid/hybrid-xcode2.png)
 
-- Create basic Plugin IPCardScanner class derive from CDVPlugin to manage delegate and device interface. When .m .h files are generated they have incorrect import `<Cordova/Cordova.h>` fix it by replacing that with import “CDV.h” for plugin development.
+- Create basic Plugin IPCardScanner class derived from CDVPlugin to manage delegate and device interface. When .m .h files are generated they have incorrect import `<Cordova/Cordova.h>` fix it by replacing that with import “CDV.h” for plugin development.
 
 - Include `DTDevice.h` file.
   Your header file will look like this now.
@@ -124,7 +124,7 @@ Now the plugin interface will look like this:
 @end
 ```
 
-- Implement DTDevices interfaces for card scan and magnetic swipe in plugin PICardScanner. Now we write some Objective-c code to implement interface methods we defined. IN this plugin we used 2 Cordova methods to pass data events back and force for native to web layer.
+- Implement DTDevices interfaces for card scan and magnetic swipe in plugin PICardScanner. Now we write some Objective-C code to implement interface methods we defined. In this plugin we used 2 Cordova methods to pass data events back and forth from native to web layer.
 
 Command method - Java Script calling native method.
 `initScanner:(CDVInvokedUrlCommand*)command` - this is more of a reply to method call. this method is invoked from JavaScript via Cordova interface and reply is sent back as a command.

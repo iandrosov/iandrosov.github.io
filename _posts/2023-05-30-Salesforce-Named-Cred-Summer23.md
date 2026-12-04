@@ -1,16 +1,16 @@
 ---
 layout: post
-title: Using Salesforce Named Credentials for Chat GPT API
+title: Using Salesforce Named Credentials for ChatGPT API
 date: 2023-05-30 23:45:13 -0400
 img: "posts/namecred/safe-secure.png"
-description: Using Salesforce Named Credentials for Chat GPT API
+description: Using Salesforce Named Credentials for ChatGPT API
 fig-caption: # Add figcaption (optional)
 tags: [Named Credentials, API Callout, APEX]
 ---
 
 In Summer'23 Salesforce has released an update to Named Credentials feature to make external integrations authentication simpler and more secure. In this article we will explore how to use this feature with API Key authentication. Given all the excitement around [OpenAI](https://openai.com) and ChatGPT, will use it as an example.
 
-At high level will build a Lightning Web Component that can send a prompt to send requests to [OpenAI API](https://platform.openai.com/docs/api-reference/introduction) and render a response. We will use Summer'23 [Named Credentials](https://help.salesforce.com/s/articleView?id=sf.nc_named_creds_and_ext_creds.htm&type=5) to authenticate to [OpenAI](https://openai.com) with API Key.
+At high level will build a Lightning Web Component that can send a prompt to [OpenAI API](https://platform.openai.com/docs/api-reference/introduction) and render a response. We will use Summer'23 [Named Credentials](https://help.salesforce.com/s/articleView?id=sf.nc_named_creds_and_ext_creds.htm&type=5) to authenticate to [OpenAI](https://openai.com) with API Key.
 
 Things we need to get started
 
@@ -20,12 +20,12 @@ Things we need to get started
 
 For Salesforce development in this example I will use a basic scratch org. This will also keep my changes in source code tracking.
 
-Temporary free Open AI account will do for this example.
+Temporary free OpenAI account will do for this example.
 
 Resources: giving credit to Ross Belmont for sharing his detailed article [named-creds-api-key](https://github.com/rossbelmont/named-creds-api-key) that helped me to connect the dots. 
 
 ### Named Credentials
-This secure management of credential secrets consist of two parts,
+This secure management of credential secrets consists of two parts,
 
 * Named Credentials
 * External Credentials
@@ -61,7 +61,7 @@ The value needs to enter OpenAI API Key and save.
 Once saved the key is encrypted and secure. We can change these values later if we need to use new key or rotate credentials for security reasons.
 
 ### Using credentials in APEX
-After we have our API key stored secure in named credentials we can use it in APEX code or [Use External Service with Flow](https://trailhead.salesforce.com/content/learn/projects/use-external-services-with-a-flow).
+After we have our API key stored securely in named credentials we can use it in APEX code or [Use External Service with Flow](https://trailhead.salesforce.com/content/learn/projects/use-external-services-with-a-flow).
 
 Here is an example of POST callout
 

@@ -12,7 +12,7 @@ Salesforceのエコシステムに関わってきた人なら、Salesforceの1-1
 
 2022年2月、私は幸運にもImpact Labs Fellowshipに選ばれる機会を得ました。これは、[Impact Labs - Climate Justice](https://www.salesforce.com/blog/impact-labs-grant-content-kit/)で、Salesforceデベロッパーのスキルを善の目的のために使う私の旅についての考察です。
 
-Climate Justice」という言葉はアメリカだけでなく、日本でもこのようなポスターで目にしたことがあるかもしれない。
+「Climate Justice」という言葉はアメリカだけでなく、日本でもこのようなポスターで目にしたことがあるかもしれない。
 
 ![Climate Justice]({{ site.baseurl }}/assets/img/posts/impact-labs/climate-justice.png)
 
@@ -32,7 +32,7 @@ There are many reasons for me personally to be a part of this project, and here 
 
 ## Project Story
 
-Salesforce.org Impact Labsのグラントコンテンツキットは、気候コミュニティベースの団体（CBO）が獲得するグラントを執筆するのを支援するため,Salesforceがパッケージ化したアプリケーションとして作成されました。
+Salesforce.org Impact Labsのグラントコンテンツキットは、気候コミュニティベースの団体（CBO）が獲得するグラントを執筆するのを支援するため、Salesforceがパッケージ化したアプリケーションとして作成されました。
 このアプリケーションは、コミュニティフェロー、UXデザイナー、Salesforce Labsフェローからなるグローバルスプリントチームによって設計・開発されました。
 
 **結果**：このパッケージは、NPO/CBOがSalesforceまたはNPSPのいずれかに簡単に導入できるようになっており、Salesforce Commonsのオープンソースとして配布されている。なお、このパッケージはコミュニティ開発者によって拡張されることができます。Dreamforce 2022の活動および：
@@ -54,4 +54,4 @@ Grants Content Kitプロジェクトは、GitHubでオープンソースとし�
 
 
 ## Conclusion
-グラントコンテンツキットアプリは2022年8月に正式にリリースされ、オープンソース[Community Sprints](https://sfdo-community-sprints.github.io/docs/sprints/)の一環として進化を続けている。2023年10月からは、[Salesforce Accelerator AI for Impact]((https://www.salesforce.com/news/stories/ai-grants-for-nonprofits-2023/)) が導入され、新たな章が幕を開ける。
+グラントコンテンツキットアプリは2022年8月に正式にリリースされ、オープンソース[Community Sprints](https://sfdo-community-sprints.github.io/docs/sprints/)の一環として進化を続けている。2023年10月からは、[Salesforce Accelerator AI for Impact](https://www.salesforce.com/news/stories/ai-grants-for-nonprofits-2023/) が導入され、新たな章が幕を開ける。

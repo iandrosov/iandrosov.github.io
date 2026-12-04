@@ -14,7 +14,7 @@ While working with scratch orgs with sfdx, the CLI is very good at pulling or de
 
 ### Chicken or Egg?
 
-In sfdx project metadata files for Network, DotComSite and Site are kept in separate directories `networs` & `sites`. These two are dependency on each other as far as sfdx deployments go. Trying to deploy one then the other we get errors that prevent our deployments to move forward. This especially problematice in CICD type setup.
+In sfdx project metadata files for Network, DotComSite and Site are kept in separate directories `networks` & `sites`. These two are dependent on each other as far as sfdx deployments go. Trying to deploy one then the other we get errors that prevent our deployments to move forward. This is especially problematic in CICD type setup.
 
 ```
 In field: Name - no Network named My Portal found
@@ -26,7 +26,7 @@ or we get this error deploying Network before Site:
 In field: Site - no CustomSite named My_Portal found
 ```
 
-Solution to this problem is deploy all items together. In VSCode using command key on MacOS higlight all 3 directories `sites, networks siteDotComSites` and select dropdown menu option SFDX: Deploy Source to Org. Result is succesfull deployment to sandbox or dev org.
+Solution to this problem is deploy all items together. In VSCode using command key on MacOS highlight all 3 directories `sites, networks siteDotComSites` and select dropdown menu option SFDX: Deploy Source to Org. Result is successful deployment to sandbox or dev org.
 
 ![Community Builder error]({{ site.baseurl }}/img/posts/communitydeploy/VSCodeDeloyCommunitySite_2022-08-27.png)
 
@@ -43,7 +43,7 @@ Created  My Portal   Network     force-app/main/default/networks/My Portal.netwo
 
 ### Site owner and Site admin
 
-There is additional detail to cleanup, with scratch orgs creating new site automatically assigns your default admin user as Site Admin and owner. When deploying to other types of org, NOT a new scratch org, there will be an error since there is no such user exists in target org.
+There is additional detail to cleanup, with scratch orgs creating new site automatically assigns your default admin user as Site Admin and owner. When deploying to other types of org, NOT a new scratch org, there will be an error since no such user exists in the target org.
 
 Before run deployment need to delete these tags from `My_Portal.site-meta.xml`
 
@@ -80,7 +80,7 @@ force-app/main/default
 	audience
 		Default_My Portal.audience-meta.xml
 	contentassets
-		<Holds vrious asset files such as logo, background images etc.>
+		<Holds various asset files such as logo, background images etc.>
 	documents
 		<Experience shared folders>
 	navigationMenus

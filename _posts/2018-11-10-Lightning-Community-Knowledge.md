@@ -3,18 +3,18 @@ layout: post
 title: Edit Knowledge in Salesforce Communities
 ---
 
-Salesforce Communities has extended many features in recent releases, including new branding sets, themes, and audiences. We had a need to open Knowledge to Comunity users that is a standard out of box feature. Most Community types can view and search Knowledge articles for self-service. 
+Salesforce Communities has extended many features in recent releases, including new branding sets, themes, and audiences. We had a need to open Knowledge to Community users that is a standard out of box feature. Most Community types can view and search Knowledge articles for self-service. 
 
-How about editing or contribute an article in Lightning Community? As it turned out as always all in the details, editing Knowledge in Lighting Community is not fully supported and requires development. While it is possible to use standard Knowledge editor for Community built with VisualForce and Tabs, there is no Edit/Author option for Community Builder pages and Lightning.
+How about editing or contributing an article in Lightning Community? As it turned out as always all in the details, editing Knowledge in Lightning Community is not fully supported and requires development. While it is possible to use standard Knowledge editor for Community built with Visualforce and Tabs, there is no Edit/Author option for Community Builder pages and Lightning.
 
-This article post will explore that topic, how to build Lightning Component to edit Knowledge articles in Lightning Community. I was expecting this would be solved already but after searching in the documentation, samples or GitHub there was no solution created yet, and Knowledge documentation is a bit sparse on the subject, especially for Lightning Knowledge.
+This post will explore that topic, how to build Lightning Component to edit Knowledge articles in Lightning Community. I was expecting this would be solved already but after searching in the documentation, samples or GitHub there was no solution created yet, and Knowledge documentation is a bit sparse on the subject, especially for Lightning Knowledge.
 
 ### Lightning Knowledge
 
 Salesforce Knowledge in Lightning has changed the data model behind the scenes. In classic, there were sets of Knowledge custom objects created for each Article type.
 If we create a new article type that = building a new Custom Object in Salesforce with new fields and permissions.
 
-Lightning changed all that to use single Object `Knowledge__kav` and Record Types as new article types. I am guessing `_kav` stands for KNowledge Article Version. It becoming more clear now why that model change causes issues and makes Knowledge transition to a Lightning bit harder than it should be.
+Lightning changed all that to use single Object `Knowledge__kav` and Record Types as new article types. I am guessing `_kav` stands for Knowledge Article Version. It is becoming more clear now why that model change causes issues and makes Knowledge transition to a Lightning bit harder than it should be.
 
 ### Knowledge in Community
 
@@ -23,7 +23,7 @@ Community Builder provides many standard components to view Knowledge, Topics an
 To edit text we will use [Base Lightning Component](https://developer.salesforce.com/docs/component-library/overview/components) RichText component to view or edit the actual text 
 
 * Edit `lightning:inputRichText`
-* View `ightning:formattedRichText`
+* View `lightning:formattedRichText`
 
 Lightning Component [Code example](https://github.com/iandrosov/sfdx-lex-knowledge-edit)
 
@@ -60,7 +60,7 @@ Component client JavaScript controller
 ### Access Knowledge via REST API
 To edit a Knowledge article we need to first create and then find the article and load its content using the REST API. For this example, we create 2 test articles and a single category called `Policy`, in real production there can be a complex web of categories and related articles.
 
-For REST API Documentation can be found at [Salesforce Knowledge Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.knowledge_dev.meta/knowledge_dev/knowledge_REST_retrieve_article_version.htm). To query article data we can use [WorkBench](https://workbench.developerforce.com) and run SOQL query to find article IDs
+For REST API Documentation can be found at [Salesforce Knowledge Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.knowledge_dev.meta/knowledge_dev/knowledge_REST_retrieve_article_version.htm). To query article data we can use [Workbench](https://workbench.developerforce.com) and run SOQL query to find article IDs
 
 ```
 SELECT ArticleNumber,Id,KnowledgeArticleId,Title,VersionNumber FROM Knowledge__kav
@@ -106,7 +106,7 @@ masterLanguage: en_US
 onlineArticleMasterVersionId: ka0J00000005YlFIAU
 ```
 
-As you see this returned an article metadata and importantly a URL to next call to get actual article data. We will call that next.
+As you see this returned article metadata and importantly a URL to next call to get actual article data. We will call that next.
 
 ```
 /services/data/v44.0/knowledgeManagement/articleVersions/masterVersions/ka0J00000005YlFIAU

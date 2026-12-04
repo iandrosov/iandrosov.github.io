@@ -21,7 +21,7 @@ First Impressions
 5. No more PromiseKit library and no heavy RESTKit dependencies
 6. No Authentication code in AppDelegate anymore
 
-All of these will make building apps with Swift for Salesforce much more fun. I also anticipate that we will have fewer issues to deal with when Apple releases yearly updates to XCode IDE or the new Swift version. Typically these updates make prior SDK generated apps almost unmanageable with mismatching dependencies. Often required to retrofit existing code with new tools and language features to make app releases.
+All of these will make building apps with Swift for Salesforce much more fun. I also anticipate that we will have fewer issues to deal with when Apple releases yearly updates to Xcode IDE or the new Swift version. Typically these updates make prior SDK generated apps almost unmanageable with mismatching dependencies. Often required to retrofit existing code with new tools and language features to make app releases.
 
 This release is new and I am sure some things will come up that will need fixes, but so far it has worked well for me. If you want to try it here is a GitHub repository: https://developer.apple.com/news/?id=01092019a
 

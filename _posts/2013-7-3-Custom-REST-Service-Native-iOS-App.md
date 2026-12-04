@@ -28,7 +28,7 @@ In the didLoadResponsemethod the code processes the result to set the data that 
 }
 ```
 
-That is all works great for standard CRUD operations on sObjects, but now what happens if we have a custom REST service hosted in Force.com. In most projects, calling a custom service is a base requirement. Normally this is a service written in APEX language with annotation to expose this class and its methods as a REST service. To create an APEX REST service we need to create an APEX class in the Force.com org, as the following example describes (More about rest APEX can be found in [REST Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_what_is_rest_api.htm)). In this example I have chosen to query Contacts and return a list of custom records in common wrapper format:
+That all works great for standard CRUD operations on sObjects, but now what happens if we have a custom REST service hosted in Force.com. In most projects, calling a custom service is a base requirement. Normally this is a service written in APEX language with annotation to expose this class and its methods as a REST service. To create an APEX REST service we need to create an APEX class in the Force.com org, as the following example describes (More about rest APEX can be found in [REST Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_what_is_rest_api.htm)). In this example I have chosen to query Contacts and return a list of custom records in common wrapper format:
 
 ```
 // This annotation defines the service endpoint
@@ -84,9 +84,9 @@ Now send requests to call the custom REST APEX service
 `[[SFRestAPI sharedInstance] send:request delegate:self];`
 
 There are a couple of things worth noticing here:
-The endpoint for custom services is/services/apexrest/
+The endpoint for custom services is /services/apexrest/
 The method – is standard REST methods such as GET, POST, DELETE etc. but in SDK you’re required to have their corresponding definition, in this case SFRestMethodGET.
-Here it is complete list of these definitions (saves you a trip to github to search through code):
+Here is the complete list of these definitions (saves you a trip to github to search through code):
 
 ```
 SFRestMethodGET: methodName =@”GET”;

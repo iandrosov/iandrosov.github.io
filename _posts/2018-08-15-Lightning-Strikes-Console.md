@@ -13,9 +13,9 @@ I have been working in Lightning and building Components for a couple of years n
 
 Any great framework has flaws and Lightning no different. This problem appeared as I was trying to open a component as subtab in a console app. Things work differently in the console as you may know from Service Cloud.
 
-We build a nice set of UI components that display a complex table of data that need a full-screen real-estate to display full table. I tested this as a tab in Lightning Record Page on the Opportunity record and it worked great as Lightning Component on Sales app. And on my large screen, it all shows nicely, job well done, maybe? We try to open this in a console where space is limited for main table display. To make things worse our screens at work are way smaller so data needed to scroll, this resulted in really bad UX.
+We built a nice set of UI components that display a complex table of data that need a full-screen real-estate to display full table. I tested this as a tab in Lightning Record Page on the Opportunity record and it worked great as Lightning Component on Sales app. And on my large screen, it all shows nicely, job well done, maybe? We try to open this in a console where space is limited for main table display. To make things worse our screens at work are way smaller so data needed to scroll, this resulted in really bad UX.
 
-we wanted to have this UX as shown on the image below
+We wanted to have this UX as shown on the image below
 
 ![LEX]({{ site.baseurl }}/assets/img/posts/lex/example-lex.png)
 
@@ -72,7 +72,7 @@ This component will show a button that can be placed on a record page and will l
         };
 
 
-        /** OPEN My PLan Lightning component in subtab **/
+        /** OPEN My Plan Lightning component in subtab **/
 		workspaceAPI.openTab({
             url: '/lightning/r/Opportunity/'+recTempId+'/view',
             focus: true
@@ -135,7 +135,7 @@ Controller JS code
         };
 
 
-        /** OPEN My PLan Lightning component in subtab **/
+        /** OPEN My Plan Lightning component in subtab **/
 		workspaceAPI.openTab({
             url: '/lightning/r/Opportunity/'+recTempId+'/view',
             focus: true

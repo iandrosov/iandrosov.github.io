@@ -32,13 +32,13 @@ Open Boards Manager from Tools -> Board menu and install esp8266 platform and se
 Now we need to add USB communication to IDE to flash code to NodeMCU. In last post I have mentioned that this dev-kit was built based on CP2102 USB UART chip. We need to install signed drivers for Mac OSX from [Silicon Labs CP210x USB to UART Bridge VCP Drivers](https://www.silabs.com/products/mcu/Pages/USBtoUARTBridgeVCPDrivers.aspx). You will need to restart MAC OSX for this to take effect after install.
 Connect NodeMCU unit with mini USB cable to MAC the LED will start blinking indicating normal power and working unit. In the IDE Tools -> Port menu select the Port for your device. In my case I made following selection depending on device:
 
-1. Upload Speed 115200 fo this unit
+1. Upload Speed 115200 for this unit
 2. Flash Size: 4M (3M SPIFFS)
 3. Port: /dev/cu.SLAB_USBtoUART
 
 Note that Port will not show if device is not connected. Also if you do not see this or similar port selection this means that you do not have correct USB drivers. I had to tinker with this a little by reinstalling USB driver and restarting MAC and reconnecting unit. At this point these selections should be all good. Try to change `delay(2000);` compile Blink sketch.
 
-Now lets try loading this sketch on our device.
+Now let's try loading this sketch on our device.
 
 ![IDE Load Blink]({{ site.baseurl }}/assets/img/posts/iot/p2/loadblink.png)
 
@@ -47,7 +47,7 @@ While this is successful test we can agree blinking LED is not very exciting.
 
 ![MCU Blink]({{ site.baseurl }}/assets/img/posts/iot/p2/mcublink.jpg)
 
-Lets try something more interesting like connect NodeMCU to WiFi and send remote commands to this device. Will make 2 endpoints to turn our LED On/Off on URL command. We can use one of examples provided with ESP8266 extensions, open `File > Eamples > ESP8266WebServer` select `HelloServer`. This is a simple HTTP sever example code to setup our commands. Here is a full source code:
+Let's try something more interesting like connect NodeMCU to WiFi and send remote commands to this device. Will make 2 endpoints to turn our LED On/Off on URL command. We can use one of examples provided with ESP8266 extensions, open `File > Examples > ESP8266WebServer` select `HelloServer`. This is a simple HTTP server example code to setup our commands. Here is a full source code:
 
 ```
 #include <ESP8266WiFi.h>
@@ -142,7 +142,7 @@ Note that on-board LED is controlled with simple commands
 ```
 const int led = 2; // LED ID may be different depends on wiring
 digitalWrite(led, LOW); // LED OFF
-digitalWrite(led, HIGH); // LEAD ON
+digitalWrite(led, HIGH); // LED ON
 ```
 
 We have added 2 small methods mapped to URL path `/on & /off` to control LED switching.
@@ -163,10 +163,10 @@ void ledOff() {
 
 ```
 
-Open serial monitor window `Tools > Serial Monitor` and upload this code to NodeMCU, you will see load progress. If you doing this first time after this load we need ot restart NodeMCU device by disconnect power/unplug MCU. After upload the server will start on device. The Monitor window will print a welcome message along with IP address that we can use to send command to our new IoT device.
+Open serial monitor window `Tools > Serial Monitor` and upload this code to NodeMCU, you will see load progress. If you are doing this the first time after this load we need to restart NodeMCU device by disconnect power/unplug MCU. After upload the server will start on device. The Monitor window will print a welcome message along with IP address that we can use to send command to our new IoT device.
 
 ![IDE Serial monitor]({{ site.baseurl }}/assets/img/posts/iot/p2/mculog.png)
 
 Open browser and type URL `http://192.168.1.12/on` will turn LED light up with blue light. Similar URL `http://192.168.1.12/off` will switch LED off.
 
-Now lets sum our accomplishments, so far we set up our development system with Arduino IDE for NodeMCU, connected our IoT device and tested it, made connection to our WiFi notwork and started to control NodeMCU from our browser. Very good starting point for IoT development. In the next post will explore how to collect some data and send this to our Cloud API server [Part 3](http://iandrosov.github.io/IoT-NodeMCU-Heroku-Part3/) - Sensors with NodeMCU.
+Now let's sum our accomplishments, so far we set up our development system with Arduino IDE for NodeMCU, connected our IoT device and tested it, made connection to our WiFi network and started to control NodeMCU from our browser. Very good starting point for IoT development. In the next post will explore how to collect some data and send this to our Cloud API server [Part 3](http://iandrosov.github.io/IoT-NodeMCU-Heroku-Part3/) - Sensors with NodeMCU.

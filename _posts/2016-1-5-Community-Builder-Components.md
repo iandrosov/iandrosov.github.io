@@ -5,17 +5,17 @@ title: Salesforce Custom Lightning Component and Community Builder
 
 If you ever used Community Builder and Salesforce Communities you probably noticed, the list of components is very limited. How can
 I extend this to do more? Well I wondered that too and found building your own Lightning Components to customize Community is one
-way to do that. Here lets see how we can add new component so that it is usable in Community builder. (shown below).
+way to do that. Here let's see how we can add new component so that it is usable in Community builder. (shown below).
 
 ![Community Builder]({{ site.baseurl }}/assets/img/posts/sfcommunity/cbuilder.png)
 
-One of my projects I needed to show a simple link button to navigate to external web site, easy enough right. I could not find such a component on the list. Only way I could do it with adding new menu item, ok but my design called for a button in front-center. I decided to build new component to add this feature. First we need to build new component using Developer console its simple enough created new component MyLinkButton. Next component needs to be visible to Community Builder, need to add implements="forceCommunity:availableForAllPageTypes" and make it available global, here is code for that
+One of my projects I needed to show a simple link button to navigate to external web site, easy enough right. I could not find such a component on the list. Only way I could do it with adding new menu item, ok but my design called for a button in front-center. I decided to build new component to add this feature. First we need to build new component using Developer console it's simple enough created new component MyLinkButton. Next component needs to be visible to Community Builder, need to add implements="forceCommunity:availableForAllPageTypes" and make it available global, here is code for that
 
 ```
 <aura:component implements="forceCommunity:availableForAllPageTypes" access="global">
 ```
 
-Next add attribute so we can let user edit the URL for navigation and set anchor tag, simple the full code look like this
+Next add attribute so we can let user edit the URL for navigation and set anchor tag, simple, the full code looks like this
 
 ```
 <aura:component implements="forceCommunity:availableForAllPageTypes" access="global">
@@ -36,7 +36,7 @@ Save this component and try in Community Builder. Still do not see my new compon
 </design:component>
 ```
 
-Now if we want to go further we can add SVG icon representing our new component, for now lets leave that default.
+Now if we want to go further we can add SVG icon representing our new component, for now let's leave that default.
 That is it, save component and go to Community Builder and now we can see our new component under the Page Editor section Custom Components. MyLinkButton with default Lightning icon is available for use in the community.
 
 ![Page Editor]({{ site.baseurl }}/assets/img/posts/sfcommunity/pageeditor.png)
@@ -47,7 +47,7 @@ Drag this component to community page and we can now set its property URL to nav
 <aura:component implements="forceCommunity:availableForAllPageTypes,flexipage:availableForAllPageTypes" access="global">
 ```
 
-And now lets open App Builder and we will see our custom MyLinkButton component.
+And now let's open App Builder and we will see our custom MyLinkButton component.
 
 ![App Builder]({{ site.baseurl }}/assets/img/posts/sfcommunity/appbuilder.png)
 

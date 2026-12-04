@@ -8,7 +8,7 @@ Quick update 2018-09-28 since Summer 18 & Winter 19 number of improvements had b
 If you recently worked with Salesforce Communities you may have noticed some simple things not easy to customize. For example, trying to remove global search or notification from your pages is not possible without a hack of some code. Here I try to collect various tips on how to get those details done and blaze new trails in your Community.
 
 #### Favicon
-Add favicon to your pages seem simple and should be available in Community Builder branding settings declarative but it is not. We can do it, however, with a small bit of code in the community header.
+Add favicon to your pages seems simple and should be available in Community Builder branding settings declarative but it is not. We can do it, however, with a small bit of code in the community header.
 There is an [idea](https://success.salesforce.com/ideaView?id=0873A000000TtX7QAK) for this, vote on it if you like to see this feature added.
 
 In Community Builder navigate to Settings->Advanced and press Edit Head Markup. Add a line of HTML code and Save then Publish your changes.
@@ -76,6 +76,6 @@ Here is an example code CSS for this in Napili template
 }
 ```
 
-By now you get the idea that with some effort in CSS we can override some simple things that are not available as declarative features. One thing to keep in mind as I write this post I am using the Winter 2018 release of Salesforce and any such CSS changes will require maintenance in the future when salesforce changes Template markup or add new Community templates to the list or if you use one of the custom templates. Here is why it is best practice to use declarative features to customize and make CSS hacking last resort as needed.
+By now you get the idea that with some effort in CSS we can override some simple things that are not available as declarative features. One thing to keep in mind as I write this post I am using the Winter 2018 release of Salesforce and any such CSS changes will require maintenance in the future when Salesforce changes template markup or add new Community templates to the list or if you use one of the custom templates. Here is why it is best practice to use declarative features to customize and make CSS hacking last resort as needed.
 
 This will be my last post for 2017 finishing this year of tech blogging. As I work more in Community and find more tips I will update this post with more details.

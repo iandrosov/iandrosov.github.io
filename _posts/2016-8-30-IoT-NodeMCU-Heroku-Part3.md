@@ -16,7 +16,7 @@ I will use NodeMCU development kit v1.0 unit with mini USB connector same as we 
 4. Deploy REST API to Heroku
 5. Run NodeMCU to post data to Cloud
 
-Will build our REST API wth [Node.js](https://nodejs.org/en/) and [Swagger](http://swagger.io/), popular API framework. Node installation can be found [here](https://nodejs.org/en/download/). Lets install Swagger locally to start building our API. Will use [swagger-node](https://github.com/swagger-api/swagger-node/blob/master/docs/install.md) package, then use swagger [Quick Start](https://github.com/swagger-api/swagger-node/blob/master/docs/quick-start.md) to generate our API sever to get started. In this case I decided to try [Sails](http://sailsjs.org/) Framework for our API example. Other frameworks are available if you like Express, Restify etc.
+Will build our REST API with [Node.js](https://nodejs.org/en/) and [Swagger](http://swagger.io/), popular API framework. Node installation can be found [here](https://nodejs.org/en/download/). Let's install Swagger locally to start building our API. Will use [swagger-node](https://github.com/swagger-api/swagger-node/blob/master/docs/install.md) package, then use swagger [Quick Start](https://github.com/swagger-api/swagger-node/blob/master/docs/quick-start.md) to generate our API server to get started. In this case I decided to try [Sails](http://sailsjs.org/) Framework for our API example. Other frameworks are available if you like Express, Restify etc.
 
 ```
 ? Framework? (Use arrow keys)
@@ -93,7 +93,7 @@ void loop() {
         HTTPClient http;
 
         USE_SERIAL.print("[HTTP] begin...\n");
-        // configure traged server and url
+        // configure target server and url
         http.begin("http://192.168.1.9:10010/hello?name=NodeMCU-Tempreture-sensor-20c");
 
         USE_SERIAL.print("[HTTP] GET...\n");
@@ -102,7 +102,7 @@ void loop() {
 
         // httpCode will be negative on error
         if(httpCode > 0) {
-            // HTTP header has been send and Server response header has been handled
+            // HTTP header has been sent and Server response header has been handled
             USE_SERIAL.printf("[HTTP] GET... code: %d\n", httpCode);
 
             // file found at server
@@ -121,7 +121,7 @@ void loop() {
 
 ```
 
-Compile and load this code to NodeMCU, this client will start and connect to our API. Lets open Serial monitor to see log activity from our device.
+Compile and load this code to NodeMCU, this client will start and connect to our API. Let's open Serial monitor to see log activity from our device.
 
 ![Client log]({{ site.baseurl }}/assets/img/posts/iot/p3/serialminitor.png)
 
@@ -142,12 +142,12 @@ Now the app is ready. This is only setting up app container on Heroku that will 
 
 ![Heroku app]({{ site.baseurl }}/assets/img/posts/iot/p3/herokuapp.png)
 
-To deploy our app we will use github repository for simple source control and easy Continuos Integration built into Heroku platform. We can also use Heroku [Toolbelt](https://toolbelt.heroku.com/) CLI or Dropbox to deploy this app. Lets create public github repository, I call it same name `iot-cloud` but it is not required, repository and app names can be arbitrary any name we choose.
+To deploy our app we will use github repository for simple source control and easy Continuous Integration built into Heroku platform. We can also use Heroku [Toolbelt](https://toolbelt.heroku.com/) CLI or Dropbox to deploy this app. Let's create public github repository, I call it same name `iot-cloud` but it is not required, repository and app names can be arbitrary any name we choose.
 
 ```
 Tip: Naming them same when possible is good
 practice that makes it easy to relate github
-repo wth Heroku apps.
+repo with Heroku apps.
 ```
 
 I also selected to start this github repository with Readme file and gitignore for Node, since that is the language we used to build our REST API on Swagger.
@@ -196,7 +196,7 @@ reply
 
 `"Hello, Test!"`
 
-Now lets change our IoT code to make request to this new Heroku app URL `http://iot-cloud.herokuapp.com` and fire up our NodeMCU to start pushing requests to the cloud. Will need ot change this line of code in BasicHttpClient-ESP-12
+Now let's change our IoT code to make request to this new Heroku app URL `http://iot-cloud.herokuapp.com` and fire up our NodeMCU to start pushing requests to the cloud. Will need to change this line of code in BasicHttpClient-ESP-12
 
 `http.begin("http://192.168.1.9:10010/hello?name=NodeMCU-Tempreture-sensor-20c");`
 
@@ -204,7 +204,7 @@ to this
 
 `http.begin("http://iot-cloud.herokuapp.com/hello?name=NodeMCU-Tempreture-sensor-20c");`
 
-All done we can see the logs resulting form NodeMCU requests calls in our Heroku app by using Papertrail addon! To summarize we have completed these tasks
+All done we can see the logs resulting from NodeMCU requests calls in our Heroku app by using Papertrail addon! To summarize we have completed these tasks
 
 1.  Created IoT code for NodeMCU to work as Client and send requests to API with WiFi HTTP connection.
 2.  Created Swagger Node.js API

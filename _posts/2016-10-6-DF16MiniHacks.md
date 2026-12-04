@@ -14,7 +14,7 @@ At Dreamforce16 Trailhead was shining with many cool sessions, demos, Developer 
 
 ![IoT Cabin]({{ site.baseurl }}/assets/img/posts/df16/iotcabin.png)
 
-The Mini Hack Basin is where we will stop for today. Trailhead posted 7 mini hacks as small challenges, when completed participants can win some swag prises. Complete 3 or 6 out of 7 hacks get a full pack with big Astro gift packs, cool but need to code for that.
+The Mini Hack Basin is where we will stop for today. Trailhead posted 7 mini hacks as small challenges, when completed participants can win some swag prizes. Complete 3 or 6 out of 7 hacks get a full pack with big Astro gift packs, cool but need to code for that.
 
 ![Developer Forest]({{ site.baseurl }}/assets/img/posts/df16/devforest.png)
 
@@ -81,7 +81,7 @@ ID: 1698294744-317890 (263119078) ERROR
 
 4. Installed [Lightning Inspector](https://developer.salesforce.com/docs/atlas.en-us.lightning.meta/lightning/inspector_intro.htm) Chrome Extension to further trace this error.
 
-I wanted to ensure that this was not caused by the code I created in components. Finally armed with all evidence I found a Salesforce engineer at Mini Hack Basin to show all the findings with some hope for solution. After some investigation he cam back with resounding 'sorry it is our system error in Lightning' ....
+I wanted to ensure that this was not caused by the code I created in components. Finally armed with all evidence I found a Salesforce engineer at Mini Hack Basin to show all the findings with some hope for solution. After some investigation he came back with resounding 'sorry it is our system error in Lightning' ....
 
 Now what, my last hack saga continued.
 

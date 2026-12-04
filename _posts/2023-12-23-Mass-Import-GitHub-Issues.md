@@ -29,13 +29,13 @@ Need to set following items:
 * state - to get only open or other types of issues
 * json - option to output JSON, need to also set what fields to include.
 
-Here is an example command to output only open issues, note that we also redirect output to a file to be use in next step.
+Here is an example command to output only open issues, note that we also redirect output to a file to be used in the next step.
 
 ```
 gh issue list --limit 1000 --state open --json 'number,title,body,state,createdAt,updatedAt,label' > ../issues.json
 
 ```
-The result data in JSON format will look like this example bellow.
+The result data in JSON format will look like this example below.
 
 ```
 [
@@ -70,7 +70,7 @@ The result data in JSON format will look like this example bellow.
 ```
 
 ### Convert JSON File to list
-JSON file with all relevant issues we need to import needs to be transformed into some list so we can import/create issues programatically.
+JSON file with all relevant issues we need to import needs to be transformed into some list so we can import/create issues programmatically.
 
 GitHub does not provide any easy import file feature so we can use CLI `gh issue create` command to add new issues to new repository.
 We will create a command script that will list all `issue create` commands to do bulk create operation.
@@ -95,7 +95,7 @@ jslist.forEach(function(table) {
     console.log(`# --- create issue ---`);
 });
 ```
-Note that exported issues file has some `\r\n` new line tags. Using REGX we can clean this and replace new line with markdown to correctly format new issue text. This code line:
+Note that exported issues file has some `\r\n` new line tags. Using regex we can clean this and replace new line with markdown to correctly format new issue text. This code line:
 `let body = table.body.replace(/(?:\r\n|\r|\n)/g,'<br>');`
 
 Now the result script has a clean list of all issues we can create them in new repository.

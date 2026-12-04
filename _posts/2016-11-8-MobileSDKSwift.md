@@ -9,11 +9,11 @@ tags: [MobileSDK, iOS, Salesforce]
 
 ---
 
-At Dreamforce16 as expected there were many innovation introduced. On mobile front two especially have peaked my interest, S1 Mobile app customization and submitted to Appstore as your own and Swift support in Mobile SDK. At first glance S1 mobile app branding seem huge, but digging bit deeper it turned out to push your own S1 Mobile app to AppStore you need Salesforce Professional services contract and it can be done for a fee. That can be great option for Enterprise customers who want to have the Appstore presence. For mobile developers we want to write some code.
+At Dreamforce16 as expected there were many innovations introduced. On mobile front two especially have piqued my interest, S1 Mobile app customization and submitted to Appstore as your own and Swift support in Mobile SDK. At first glance S1 mobile app branding seem huge, but digging bit deeper it turned out to push your own S1 Mobile app to AppStore you need Salesforce Professional services contract and it can be done for a fee. That can be great option for Enterprise customers who want to have the Appstore presence. For mobile developers we want to write some code.
 
-Next is Mobile SDK + Swift, here we will try to explore support for Xcode 8 & Swift 3. As this article been written during the week of DF16 the Salesforce Mobile SDK version is 4.3.1 sadly neither master nor unstable branches seem to support Swift 3. However, Swift 2.3 with conversion step does work well. So we can explore this part on how set up sdk and new build Swift project:
+Next is Mobile SDK + Swift, here we will try to explore support for Xcode 8 & Swift 3. As this article has been written during the week of DF16 the Salesforce Mobile SDK version is 4.3.1 sadly neither master nor unstable branches seem to support Swift 3. However, Swift 2.3 with conversion step does work well. So we can explore this part on how to set up the SDK and new build Swift project:
 
-Instal [Salesforce Mobile SDK iOS](https://github.com/forcedotcom/SalesforceMobileSDK-iOS) from github.
+Install [Salesforce Mobile SDK iOS](https://github.com/forcedotcom/SalesforceMobileSDK-iOS) from github.
 Using setup instructions [here](https://developer.salesforce.com/docs/atlas.en-us.noversion.mobile_sdk.meta/mobile_sdk/install_ios.htm#install_ios) test the forceios command
 
 ```
@@ -49,7 +49,7 @@ After conversion we can compile/build our project to check if everything is work
 
 ![KeychainSharing]({{ site.baseurl }}/assets/img/posts/mobile/sdk4.3/keychainshare.png)
 
-This solution is documented in this [Stack Overflow article](http://stackoverflow.com/questions/38456471/secitemadd-always-returns-error-34018-in-xcode-8-in-ios-10-simulator). Once this setting apply you can rerun the project and connect to Salesforce, authorize your app with OAuth and get a list of contacts on this sample app.
+This solution is documented in this [Stack Overflow article](http://stackoverflow.com/questions/38456471/secitemadd-always-returns-error-34018-in-xcode-8-in-ios-10-simulator). Once this setting is applied you can rerun the project and connect to Salesforce, authorize your app with OAuth and get a list of contacts on this sample app.
 
 ![sdkapp]({{ site.baseurl }}/assets/img/posts/mobile/sdk4.3/sdkapp.png)
 

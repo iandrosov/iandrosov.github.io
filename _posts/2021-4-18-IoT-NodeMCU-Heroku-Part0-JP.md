@@ -54,7 +54,7 @@ NodeMCU ユニットをミニ USB ケーブルで MAC に接続すると、LED �
 
 ![IDE ESP8266]({{ site.baseurl }}/assets/img/posts/iot2021/board-selection.png)
 
-デバイスが接続されていない場合、ポートは表示されませんのでご注意ください。また、このポートや同様のポートが表示されない場合は、正しい USB ドライバーがインストールされていないことを意味します。私は、USB ドライバーを再インストールし、MAC を再起動してユニットを再接続することで、この問題を少しいじりました。この時点では、これらの選択はすべて良いはずです。delay(2000);`を変更して Blink スケッチをコンパイルしてみてください。
+デバイスが接続されていない場合、ポートは表示されませんのでご注意ください。また、このポートや同様のポートが表示されない場合は、正しい USB ドライバーがインストールされていないことを意味します。私は、USB ドライバーを再インストールし、MAC を再起動してユニットを再接続することで、この問題を少しいじりました。この時点では、これらの選択はすべて良いはずです。`delay(2000);`を変更して Blink スケッチをコンパイルしてみてください。
 
 では、このスケッチプログラムを端末に読み込ませてみましょう。
 
@@ -224,9 +224,9 @@ void loop(void){
 搭載された LED を簡単なコマンドで制御することができる。
 
 ```
-const int led = 2; // LED ID may be different depneds on wiring
+const int led = 2; // LED ID may be different depending on wiring
 digitalWrite(led, LOW); // LED OFF
-digitalWrite(led, HIGH); // LEAD ON
+digitalWrite(led, HIGH); // LED ON
 ```
 
 LED スイッチを制御するために、URL パス`/on & /off`にマッピングされた 2 つの小さなメソッドを追加しました。

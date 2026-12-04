@@ -10,7 +10,7 @@ Working with Salesforce we often see a need to integrate external apps into Sale
 
 We have example web application [Lex-Demo](http://lex-demo.herokuapp.com/) created with [Lightning Design System](https://www.lightningdesignsystem.com/) and hosted on Heroku. We are going to show how to expose this application to Salesforce 1 mobile app and Salesforce Lightning tab.
 
-The existing Heroku app built with the [Lighting Design System](https://www.lightningdesignsystem.com/) showing simple page with links and detail cards. We will enable our Salesforce users to access this app via tabs on the S1 or Salesforce tab. This application does not require special authentication or data access in Salesforce, that keeps us focused on the technical task with Lightning Components.
+The existing Heroku app built with the [Lightning Design System](https://www.lightningdesignsystem.com/) showing simple page with links and detail cards. We will enable our Salesforce users to access this app via tabs on the S1 or Salesforce tab. This application does not require special authentication or data access in Salesforce, that keeps us focused on the technical task with Lightning Components.
 
 We start by creating a Lightning component, we name it `MyCustomContent`, intended to display our web-app in iframe. This component will only be available to our AppBuilder so we will implement single interface: `flexipage:availableForAllPageTypes`. We will set up a URL attribute that can be set to any web-link we want to show inside our container.
 
@@ -29,7 +29,7 @@ Now we will add a design time attribute so that we can set this URL in AppBuilde
 </design:component>
 ```
 
-Our copmponent will run inside iframe and we want our web app to take a full screen at runtime. To make that we add some CSS to our component to set its dimensions to 100% as simple case.
+Our component will run inside iframe and we want our web app to take a full screen at runtime. To make that we add some CSS to our component to set its dimensions to 100% as simple case.
 
 ```
 .THIS {
@@ -57,15 +57,15 @@ Step 3 - Name your app, in this case `MyHerokuContent`
 
 ![Step 3]({{ site.baseurl }}/assets/img/posts/lex-container/step3.png)
 
-Now with app created we can see our new component `MyCustomContent` available in App Builder. Will select this component and place it on the app page. This will be only one component for now. Lets set the URL to our web app as follows: `https://lex-demo.herokuapp.com/` and save this new app. Note when we save the Lightning app it will prompt to activate the app we can igonre thi step for now. App activation make it available to view.
+Now with app created we can see our new component `MyCustomContent` available in App Builder. Will select this component and place it on the app page. This will be only one component for now. Let's set the URL to our web app as follows: `https://lex-demo.herokuapp.com/` and save this new app. Note when we save the Lightning app it will prompt to activate the app we can ignore this step for now. App activation make it available to view.
 
 ![App Container]({{ site.baseurl }}/assets/img/posts/lex-container/acontainer.png)
 
-Lets activate our app, will see that App BUilder is setting a S1 tab for us we can select na icon or change tab name. Activate the app
+Let's activate our app, will see that App Builder is setting a S1 tab for us we can select an icon or change tab name. Activate the app
 
 ![Activate App]({{ site.baseurl }}/assets/img/posts/lex-container/activate-app.png)
 
-Now we can try out our new app in Mobile S1 app or simulate S1 in browser by appending `one/one.app` to Salesforce URL. Note that since Spring 16 this URL will direct you to new Lightning Experience UI to see it as S1 you need to emulate mobile device in your browser. For Chrome you can use [Device MOde Mobile Emulation](https://developer.chrome.com/devtools/docs/device-mode), whichever method you choose you should see your S1 app look like the image below.
+Now we can try out our new app in Mobile S1 app or simulate S1 in browser by appending `one/one.app` to Salesforce URL. Note that since Spring 16 this URL will direct you to new Lightning Experience UI to see it as S1 you need to emulate mobile device in your browser. For Chrome you can use [Device Mode Mobile Emulation](https://developer.chrome.com/devtools/docs/device-mode), whichever method you choose you should see your S1 app look like the image below.
 
 ![S1 Menu]({{ site.baseurl }}/assets/img/posts/lex-container/s1-menu.png)
 

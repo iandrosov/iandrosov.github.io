@@ -8,11 +8,11 @@ tags: [MuleSoft, Flex, Policy]
 img: "posts/flex-policy/flex-page-hdr.png" # Add image post (optional)
 ---
 
-Flex Gateway is a new addition to the Anypoint platform, to enable customers manage any API anywhere. Anyone who has faced a challenge of managing APIs at scale in the enterprise would agree that one critical aspect is security and governance for APIs. The Anypoint platform offers many features to protect APIs in the form of standard policies to support NON-Functional requirements (NFR). It is important for customers to build their own custom policies to fit unique requirements. Exactly this topic will be explored in this article, how to build custom policy for flex gateway.
+Flex Gateway is a new addition to the Anypoint platform, to enable customers to manage any API anywhere. Anyone who has faced a challenge of managing APIs at scale in the enterprise would agree that one critical aspect is security and governance for APIs. The Anypoint platform offers many features to protect APIs in the form of standard policies to support NON-Functional requirements (NFR). It is important for customers to build their own custom policies to fit unique requirements. Exactly this topic will be explored in this article, how to build custom policy for flex gateway.
 
 ### Develop custom policy for Flex Gateway
 
-Anypoint Flex Gateway was released in spring of 2022 to allow MuleSoft customers to manage any API deployed anywhere. This product is based on Envoy proxy, that plus other factors enables the Flex Gateway to be very light weight and very fast API Gateway.
+Anypoint Flex Gateway was released in spring of 2022 to allow MuleSoft customers to manage any API deployed anywhere. This product is based on Envoy proxy, that plus other factors enables the Flex Gateway to be very lightweight and very fast API Gateway.
 
 Anyone who has faced a challenge of managing APIs at scale in the enterprise would agree that one critical aspect is security and governance for APIs. The Anypoint platform offers many features to protect APIs in the form of standard policies to support NON-Functional requirements (NFR). It is important for customers to build their own custom policies to fit unique requirements. Exactly this topic will be explored in this article, how to build custom policy for flex gateway.
 
@@ -75,7 +75,7 @@ edition = "2021"
 
 ```
 
-The custom policy project need to add [lib] and several dependencies, final file should look like this
+The custom policy project needs to add [lib] and several dependencies, final file should look like this
 
 ```
 [package]
@@ -122,7 +122,7 @@ proxy_wasm::main! {{
 
 {% endraw %}
 
-The resulting library source file should like this code bellow
+The resulting library source file should look like this code below
 {% raw %}
 
 ```
@@ -340,7 +340,7 @@ Copy this new configuration file into flex configuration directory. Flex will ap
 
 #### Deploy Custom Policy to Flex Gateway in Connected mode
 
-To use our custom policy in connected mode we need to publish the policy to Anypoint Exchange. For that require to create three configuration files:
+To use our custom policy in connected mode we need to publish the policy to Anypoint Exchange. For that we need to create three configuration files:
 
 1. Policy definition JSON Schema: policy-definition.json
 2. Policy definition yaml file: policy-definition.yaml
@@ -415,7 +415,7 @@ name: Max Custom Auth Mule Implementation
 releaseNotes: "This policy requires custom Auth HTTP headers added to request as - x-custom-auth with secret value"
 ```
 
-**Known Issues**: If the implementation version of this custom policy set incorrectly as example version 4.0.0 once published it cannot be used in Flex Connected mode. Due to Exchange not recognizing this policy as Flex but defaults to standard Mule 4 runtime policy type. Changing version also does not fix the issue, policy must be deleted and recreated.
+**Known Issues**: If the implementation version of this custom policy is set incorrectly as example version 4.0.0 once published it cannot be used in Flex Connected mode. Due to Exchange not recognizing this policy as Flex but defaults to standard Mule 4 runtime policy type. Changing version also does not fix the issue, policy must be deleted and recreated.
 
 #### Publish custom policy to Exchange
 
@@ -425,7 +425,7 @@ To publish a new custom policy to Exchange and use in connected mode, navigate t
 
 Add policy name, type and select files for JSON schema and Metadata and click publish
 
-![Publish Auth Policy  asset]({{ site.baseurl }}/assets/img/posts/flex-policy/flex-pub-asset.png)
+![Publish Auth Policy asset]({{ site.baseurl }}/assets/img/posts/flex-policy/flex-pub-asset.png)
 
 Add implementation
 Next we need to add our policy implementation file

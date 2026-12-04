@@ -3,18 +3,18 @@ layout: post
 title: Supercharge Process Builder with APEX
 ---
 
-Process Builder is one of Salesforce's power tools of autommation. It is declarative development power and limitation. I found while working with builder that while it makes things simple, it is missing some basic things. Some things are not supported. One such example is how to set a record type ID for new created record in Process Builder?
+Process Builder is one of Salesforce's power tools of automation. It is declarative development power and limitation. I found while working with builder that while it makes things simple, it is missing some basic things. Some things are not supported. One such example is how to set a record type ID for newly created record in Process Builder?
 
 One way to do this is hardcode the 18 digit ID, really not a solution considering sandboxes changes and generally bad practice.
 
-There is a solution, PB can make a call to APEX class with [Invokable Methods](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_InvocableMethod.htm) to acomplish some task. Hey, I thought this will be perfect to enhance Process Builder with APEX method to get dynamic Record Types, at least based on Develeopr names. Theer are some limitation obviously to make this method
+There is a solution, PB can make a call to APEX class with [Invocable Methods](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_InvocableMethod.htm) to accomplish some task. Hey, I thought this will be perfect to enhance Process Builder with APEX method to get dynamic Record Types, at least based on Developer names. There are some limitations obviously to make this method
 
 + The invocable method must be static and public or global, and its class must be an outer class.
 + Only one method in a class can have the InvocableMethod annotation.
 + Triggers can’t reference invocable methods.
 + Other annotations can’t be used with the InvocableMethod annotation.
 
-I created a `Invokable` method to get record type by name with expecteation I can call that in my process and get the value to use.
+I created an `Invocable` method to get record type by name with expectation I can call that in my process and get the value to use.
 Class Method code below
 
 ```
@@ -82,8 +82,8 @@ global class PBRecordTypeSelector {
 }
 ```
 
-Now if we make a Process step action to call APEX method `setRecordType` we can set values for Object type of Lead, Opprtunity or custom object name, Record Developer Name and ID for record to update.
-Expected result that our recrd will have the correct record type from Process Builder action step.
+Now if we make a Process step action to call APEX method `setRecordType` we can set values for Object type of Lead, Opportunity or custom object name, Record Developer Name and ID for record to update.
+Expected result that our record will have the correct record type from Process Builder action step.
 
  
 

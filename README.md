@@ -1,7 +1,7 @@
 # Simple blog site using Flexible-Jekyll simple theme
 
 This blog site is built to use GitHub pages.
-Credit to Artem Sheludko creting this [Flexible-Jekyll](https://github.com/artemsheludko/flexible-jekyll) simple theme.
+Credit to Artem Sheludko for creating this [Flexible-Jekyll](https://github.com/artemsheludko/flexible-jekyll) simple theme.
 ## Features
 
 - [Google Fonts](https://fonts.google.com/)
